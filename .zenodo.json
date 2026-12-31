@@ -3,22 +3,20 @@
   "creators": [
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485",
-      "affiliations": []
+      "orcid": "0009-0009-2486-2485"
     },
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669",
-      "affiliations": []
+      "orcid": "0009-0008-3096-1669"
     }
   ],
-  "version": "3.0.0",
+  "version": "3.1.0",
   "publication_date": "2026-12-31",
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
   "license": "cc-by-4.0",
-  "description": "<p>For two quantum shares, the capacity of split-state non-malleable coding against commuting operators is 1/2 for every sublinear communication budget. At any fixed rate below 1/2, a positive linear communication budget is possible with exponentially small error in full diamond norm. The comparison uses one mixture of identity and replacement for every input and reference. For t ≥ 5 quantum shares, the achievable rates approach (t − 4)/(t − 2) with free lengths and (t − 4)/t with equal lengths. The allowed communication fraction depends on t and the rate gap. Capacity is zero when the communication budget in qubits, counting two classical bits as one qubit, reaches or exceeds a fraction 1 − 1/t of total storage.</p><p>Without communication, two classical shares achieve rates arbitrarily close to 1/2 with exponential error for worst-case messages. A classical and a quantum share have capacity 3/8 at equal lengths, 1/4 at equal lengths with individual reference privacy, and 1/3 at a storage ratio of two classical bits to one qubit. All constructions have exact recovery and uniform polynomial-time algorithms.</p><p>A common six-query rank estimate controls ordered products in commuting algebras. Positive comparisons on unnormalized branches allow summation over an interactive transcript tree. No Connes embedding hypothesis is used. The manuscript is licensed under CC BY 4.0 and the companion verification script under the MIT License.</p>",
+  "description": "<p>We determine the zero-communication capacity of quantum split-state non-malleable codes for every fixed number of shares t ≥ 2. For largest storage fractions a and c the capacity is min{1 − (a + c)/2, 2(1 − a)}. Two unequal shares with smaller fraction b have capacity min{1/2, 2b}. Equal classical and quantum shares have capacity 3/8. At every fixed positive gap the codes have exact recovery, uniform polynomial-time algorithms and exponentially small error in full diamond norm.</p><p>For two equal quantum shares the achievable rate remains positive for every interactive communication fraction κ &lt; 1/6, counting two classical bits as one qubit. The bound (1/2 − 3κ)/8 is existential. A polynomial-time construction gives (1/2 − 3κ)/10 on [1/10, 1/6). The exact unrestricted curve for 0 &lt; κ &lt; 1/2 remains open.</p><p>The comparison holds with arbitrary infinite-dimensional commuting resources and a message reference. The preprint includes a separate uniform Haar estimate and a standard-library program for finite checks. The manuscript is licensed under CC BY 4.0 and the software under MIT.</p>",
   "keywords": [
     "non-malleable codes",
     "quantum messages",
@@ -37,6 +35,11 @@
       "identifier": "https://github.com/zxcipo753/commuting-operator-full-quantum-split-state-nmc-and-capacity",
       "scheme": "url",
       "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "10.5281/zenodo.25834184",
+      "scheme": "doi",
+      "relation": "isNewVersionOf"
     },
     {
       "identifier": "10.5281/zenodo.25824770",
