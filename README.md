@@ -18,9 +18,8 @@ Total storage $N$ counts all bits and qubits, including public fields, flags and
 | --- | --- |
 | Two quantum shares, smaller fraction $b$ | $\min\{1/2,2b\}$ |
 | Equal quantum shares or optimized lengths | $1-1/t$ |
-| One classical and one quantum share of equal size | $3/8$ |
-| Equal classical and quantum shares with individual reference privacy | $1/4$ |
-| Two classical bits per quantum qubit, with or without individual reference privacy | $1/3$ |
+| One classical share of fraction $x$ and one quantum share | $\min\{x,\,1-x,\,(2-x)/4\}$ (equal $3/8$, optimum $2/5$ at $x=2/5$) |
+| Classical share of fraction $x$ with individual reference privacy | $\min\{x/2,\,1-x\}$ (equal $1/4$, optimum $1/3$ at $x=2/3$) |
 
 ## Two equal quantum shares with interaction
 
@@ -60,6 +59,10 @@ python3 -I -B -W error verify.py
 A successful run ends with `PASS. All finite checks completed.` and returns zero. The program combines exact integer and rational checks, exhaustive small examples and numerical matrix tests with fixed seeds. It covers the channel reduction, six-query estimates, classical and quantum coding identities, width allocations, unequal frames and interactive bounds. Further checks cover polynomial list recovery, coherent ties, Pauli histories, adaptive speaker order, channel completions, positivity repair and the threshold arithmetic.
 
 The parameter examples use synthetic inner constants. The verifier tests finite identities and examples. The operator-algebra estimates, asymptotic rates, uniform running time and security against arbitrary commuting protocols rely on the manuscript's proofs.
+
+## Lean 4 formalization scope
+
+The companion archive `commuting-operator-quantum-nmc-lean4-v320.tar.gz` formalizes selected finite algebraic and combinatorial cores used in the paper: the share-allocation optimization identities, the algebraic steps of the conditional converse bounds (including $C_{\mathrm{CQ}}(x)=\min\{x,1-x,(2-x)/4\}$ and $C_{\mathrm{priv}}(x)=\min\{x/2,1-x\}$), the finite-field six-query rank constructions, and the finite Pauli/Clifford and collision estimates. Physical channel-entropy assumptions, uniform polynomial-time complexity, and all operational capacity and commuting-operator security theorems remain proved in the manuscript.
 
 ## Citation and licensing
 

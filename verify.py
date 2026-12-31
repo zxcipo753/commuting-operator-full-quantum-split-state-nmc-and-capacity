@@ -6083,6 +6083,39 @@ def unequal_tests():
         assert direct == grouped != 0
         print("PASS  matrix-factor history and mixed readout contraction")
 
+        # Mixed readout in the unequal two-share construction. T, U', J_v
+        # have denominator 4. The two stacked columns have denominator 8.
+        # All numerators are small real integers. No tolerance is used.
+        def total(mats):
+            return [[sum(entries) for entries in zip(*rows)] for rows in zip(*mats)]
+        def bounded(gram, scale):
+            x, z = gram[0]
+            z2, y = gram[1]
+            assert z == z2 and x <= scale and y <= scale
+            assert (scale-x)*(scale-y) >= z*z
+        def realmat():
+            return [[rng.randrange(-2, 3) for _ in range(2)] for _ in range(2)]
+        for _ in range(16):
+            t, up = realmat(), realmat()
+            tp, u, jv = [[realmat() for _ in range(3)] for _ in range(3)]
+            for a in [t, up]+jv:
+                bounded(mm(adj(a), a), 4**2)
+            for col in (tp, u):
+                bounded(total([mm(adj(a), a) for a in col]), 8**2)
+            left = [mm(adj(a), mm(b, t)) for a, b in zip(tp, jv)]
+            right = [mm(adj(up), a) for a in u]
+            bounded(total([mm(a, adj(a)) for a in left]), (8*4*4)**2)
+            bounded(total([mm(adj(a), a) for a in right]), (4*8)**2)
+            # Compare all input/output entries before summing any test.
+            separated = total([kron(a, b) for a, b in zip(left, right)])
+            first = [row for v in tp for row in kron(v, up)]
+            second = [row for v in u for row in kron(t, v)]
+            full_test = [[jv[i//4][i//2 % 2][j//2 % 2]
+                          if i//4 == j//4 and i % 2 == j % 2 else 0
+                          for j in range(12)] for i in range(12)]
+            assert mm(adj(first), mm(full_test, second)) == separated
+        print("PASS  Stacked readout bounds and recombined matrix")
+
     def dyadic(x):
         assert x > 0
         return 1 << (x.bit_length()-1)
@@ -6160,6 +6193,7 @@ def unequal_tests():
                                          small_cut//(list_size*chunks*(chunks+1))) >> 12)
                         b1 = dyadic(b2//(4096*list_size*chunks**2))
                         assert 2000*list_size*chunks*chunks*b1 <= b2
+                        assert proj % b1 == proj % b2 == 0 and b1//(200*chunks) > 0
                         H = 2*list_size*chunks*(b1+b2)
                         assert (chunks+1)*H*16 <= small_cut and H <= cut//65536
                         label = b1 >> 10
@@ -7726,6 +7760,91 @@ def interactive_threshold_tests():
         print("PASS ", test.__name__)
 
 
+def cq_profile_tests():
+    """Finite width identities, independent of list constants and channel tests."""
+    for a, z in product(range(160), repeat=2):
+        n = min(a, 2*z)
+        qa = min(z, (3*n)//2)
+        cap4 = min(4*a, 4*z, a+2*z)
+        assert n <= 2*qa <= 3*n
+        assert 0 <= cap4-n-2*qa <= 1
+        assert n//2 == min(a//2, z)
+        assert 5*cap4 <= 8*(a+z) and 3*n <= 2*(a+z)
+        assert (5*cap4 == 8*(a+z)) == (3*a == 2*z)
+        assert (3*n == 2*(a+z)) == (a == 2*z)
+    # Illustrative widths for terminal overhead inequalities only.
+    # These numbers do not estimate list constants or a usable block length.
+    for den, shift, offset in product((128, 512, 4096), (92, 105), range(-3, 4)):
+        a = (1 << shift)+offset
+        for z in (a//3, a//2-1, a//2, a//2+1, 2*a//3, a, 5*a//4,
+                  3*a//2-1, 3*a//2, 3*a//2+1, 2*a, 4*a):
+            n = min(a, 2*z)
+            qa = min(z, 3*n//2)
+            d = F(n, den)
+            rc = (den-4)*n//den
+            rq = (den-4)*qa//den
+            k = math.floor(F(rc+2*rq, 4)-d)
+            gap = int(d/16)
+            size = 2*k+gap
+            assert F(min(4*a, 4*z, a+2*z), 4)-k <= 5*d+2
+            assert 4*d <= rc+2*rq-4*k and rc+2*rq <= 4*n
+            assert min(rc, rq)-k >= d-1 and 2*rq-size >= d
+            assert 4*k+gap+2-rc-2*rq <= -3*d
+            limit = max(0, 2*k-rc)+2*gap
+            assert k-limit >= d/2
+            suffix = k
+            while 2*suffix >= k-limit:
+                new = (17*suffix+31)//32
+                assert 0 < new < suffix
+                suffix = new
+            assert 2*(k-suffix) > k+limit
+            priv_q = rc//2
+            priv_k = (den-2)*rc//(2*den)
+            assert min(rc, 2*priv_q)-(2*priv_k+gap) >= d
+            j = 1 << (ceil(d/64)-1).bit_length()
+            f = int(d)//(1 << 32)
+            h = m = e = head = f//(1 << 16)
+            assert 0 < m and h+2*m <= min(j, int(d)//(1 << 26))//100
+            assert f+3*h+7*m+4*j <= d/4
+            assert rc+f+3*h+7*m+4*j <= n-3*d
+            overhead = head+e+j+3*h+2*m
+            assert rq+overhead <= qa and priv_q+overhead <= n//2
+    # Inverting towers avoids ever writing the tallest one. For integer N,
+    # ceil(log2 N) suffices at each step since all threshold values are integers.
+    def iterlogs(n):
+        count = 0
+        while n > 1:
+            n = (n-1).bit_length()
+            count += 1
+        return count
+    for level, threshold in enumerate((1, 2, 4, 16, 65536, 1 << 65536)):
+        assert iterlogs(threshold) == level
+        assert iterlogs(threshold+1) == level+1
+        if threshold > 2:
+            assert iterlogs(threshold-1) == level
+    # Illustrative list sizes for the terminal report, not extractor constants.
+    for exponent, den, count in product((250, 271), (128, 512, 4096), (7, 256, 65536)):
+        n = (1 << exponent)+den+3
+        slack = F(n, den)
+        rc = math.floor(n-4*slack)
+        R = 1 << (rc-1).bit_length()
+        j = 1 << (ceil(slack/64)-1).bit_length()
+        cut = int(slack)//(1 << 26)
+        field = R >> 60
+        chunks = (2*n+field-1)//field
+        bits = field >> 112
+        h = count*chunks*bits
+        m, f = bits, cut//1024
+        assert field % bits == 0 and R % field == 0 and 0 < field < cut//100
+        assert h+2*m <= min(cut, j)//100
+        extra = f+3*h+7*m+4*j
+        assert extra <= slack/4
+        assert extra+ceil(4*slack/100)+field+h <= int(slack)
+        assert bits//(200*chunks) > 0
+    print("PASS  Slow schedule boundaries and conditional report widths")
+    print("PASS  CQ allocation, rotation slack and terminal wire counts")
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Run with assertions enabled.")
@@ -7733,6 +7852,7 @@ def main():
     rational_checks()
     quantum_pair_tests()
     classical_quantum_tests()
+    cq_profile_tests()
     coherent_control_test()
     purity_independence_test()
     share_length_tests()
