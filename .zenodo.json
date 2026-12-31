@@ -1,5 +1,5 @@
 {
-  "title": "Quantum Split-State Non-Malleable Codes for Commuting Operators and the Capacity of Balanced Classical-Quantum Shares",
+  "title": "Exact Capacities of Quantum Split-State Non-Malleable Codes for Commuting Operators",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -10,13 +10,13 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "version": "1.0.0",
+  "version": "2.0.0",
   "publication_date": "2026-12-31",
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
   "license": "cc-by-4.0",
-  "description": "A quantum split-state code stores a message in two shares that can be altered locally without communication. We require exact recovery and a single identity-plus-replacement simulator for each tampering operation, uniformly over messages and references in full diamond norm. For commuting laboratories of arbitrary dimension, uniform polynomial-time codes approach rate 1/3 with unequal shares and 1/4 with equal quantum shares. An existential construction approaches 1/3 with equal classical and quantum shares. The error in each case is at most \\(2^{-\\Omega(n/(\\log n)^C)}\\). The reduction preserves entire channels and permits diffuse finite tracial algebras. For arbitrary tensor-product entanglement, the capacity with one classical and one quantum share of equal length is 3/8. A compression argument gives the converse, and a finite existential family of public rotations gives achievability. Requiring each share separately to hide a reference lowers the capacity to 1/4. A diagonal encoding gives a lower bound of 3/8 for two quantum shares. For a separate family approaching 1/2, the guarantee on the unchanged-header branch holds in diamond norm. The changed-header estimate requires staged choices, a bounded control and a restriction on the message marginal.",
+  "description": "A quantum split-state code stores a message in two shares subject to local operations without communication. We determine the capacities for exact recovery and vanishing full diamond error against commuting-operator attacks, including infinite-dimensional representations. The decoded channel must admit a single identity-plus-replacement simulator for every attack, uniformly over inputs and references. For two quantum shares the capacity is 1/2. Uniform polynomial-time codes approach this rate with n qubits per share and error at most 2^(-n^(1/1000)). The upper bound applies to arbitrary lengths without assuming privacy of either share or any restriction on the return of headers. For n classical bits and n qubits the capacity is 3/8, falling to 1/4 with individual reference privacy. For 2n classical bits and n qubits the capacity is 1/3 with or without privacy. All lower bounds use uniform polynomial-time circuits at fixed positive rate slack and avoid Connes embedding. The converses need only finite-dimensional shared entanglement. The accompanying standard-library Python program checks finite identities, including a rational two-copy decoupling calculation. Concept DOI 10.5281/zenodo.25824397.",
   "keywords": [
     "non-malleable codes",
     "quantum messages",
@@ -31,6 +31,21 @@
       "identifier": "https://github.com/zxcipo753/commuting-operator-full-quantum-split-state-nmc-and-capacity",
       "scheme": "url",
       "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "10.5281/zenodo.25824398",
+      "scheme": "doi",
+      "relation": "isNewVersionOf"
+    },
+    {
+      "identifier": "10.5281/zenodo.25820357",
+      "scheme": "doi",
+      "relation": "references"
+    },
+    {
+      "identifier": "10.5281/zenodo.25821621",
+      "scheme": "doi",
+      "relation": "references"
     }
   ]
 }

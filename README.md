@@ -1,56 +1,58 @@
-# Quantum Split-State Non-Malleable Codes for Commuting Operators and the Capacity of Balanced Classical-Quantum Shares
+# Exact Capacities of Quantum Split-State Non-Malleable Codes for Commuting Operators
 
-**Qian Peng** (corresponding author, [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)) and **Peiwei Wu**  
-December 31, 2026
+**Qian Peng and Peiwei Wu**  
+Version 2.0.0 · December 31, 2026 · [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25824397)  
+Qian Peng is the sole corresponding author. Contact [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au).
 
-[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Verification program](verify.py) · [Citation metadata](CITATION.cff)
+## Results
 
-A quantum message is encoded into two shares. Each laboratory acts locally without communication, using a shared resource independent of the input. For each pair of operations a single mixture of identity and replacement simulates the decoded channel on **every input and reference**. The error is measured in full diamond norm. The decoder may signal failure, and the test sees the decoded output and the reference. Recovery without tampering is exact.
+The rate counts the message qubits divided by the total storage in both shares, including public fields and padding. QQ denotes two quantum shares. CQ denotes a classical left share and a quantum right share.
 
-CQ means one classical share and one quantum share. QQ means two quantum shares. Rates divide the number of message qubits by the sum of the two share lengths.
-
-## Commuting laboratories
-
-Theorem 2 covers arbitrary commuting-operator channels, including infinite-dimensional representations. For every fixed $\xi>0$ the following rates hold for all sufficiently large $n$, with error at most $2^{-\Omega(n/(\log n)^C)}$ for an absolute $C$.
-
-| Shares | Lengths | Rate at least | Construction |
+| Interface | Share lengths | Individual reference privacy required | Capacity |
 | --- | --- | --- | --- |
-| CQ | $(n,n/2)$ | $1/3-\xi$ | Uniform polynomial time |
-| QQ | $(n+o(n),n/2)$ | $1/3-\xi$ | Uniform polynomial time, entangled shares |
-| QQ | $(n,n)$ | $1/4-\xi$ | Uniform polynomial time, entangled shares |
-| CQ | $(n,n)$ | $1/3-\xi$ | Finite algebraic table, existential |
+| QQ | Arbitrary, attained asymptotically at (n, n) | No | 1/2 |
+| CQ | (n, n) | No | 3/8 |
+| CQ | (n, n) | Yes | 1/4 |
+| CQ | (2n, n) | Optional | 1/3 |
 
-Section 2 reduces the whole channel at fixed wire sizes to a limit of left and right multiplication models. The finite tracial algebra may be diffuse. The proof needs neither Connes embedding nor finite-dimensional approximation of the laboratories. Sections 3–7 construct the codes and a simulator independent of the input. Appendices C and D prove the table and extraction estimates.
+Each rate is a supremum. For every fixed positive slack, uniform polynomial-time circuits give exact honest recovery at rates within that slack for all sufficiently large lengths. The QQ error is at most \(2^{-n^{1/1000}}\) and the CQ errors are \(2^{-\Omega(n^{1/1000})}\). The latter bound also applies to individual reference leakage for the private constructions.
 
-## Balanced shares with arbitrary tensor-product entanglement
+The model allows a single use of two commuting laboratories with an input-independent shared resource, including infinite-dimensional representations. For each attack a single mixture of the identity and a replacement must simulate the decoded channel in full diamond norm. The comparison includes the reference and the failure flag. Private laboratory remnants are discarded. The lower bounds avoid Connes embedding. The converses use only finite-dimensional shared entanglement. The QQ converse imposes no condition on one-share privacy, header returns or the order of local operations.
 
-For $n$ classical bits and $n$ qubits, Theorem 3 gives capacity **$3/8$** under the decoded-channel test. Requiring each share separately to hide the reference gives capacity **$1/4$**. Both capacities are asymptotic suprema with exact recovery and vanishing error.
+## Reading the manuscript
 
-Section 8 proves the converse. For $k$ message qubits, recovery forces at least $2k-n$ bits of mutual information between the reference and the right share. A compression to $k$ qubits can retain only $o(n)$ of this information. The discarded qubits account for at most $2(n-k)$ more, giving $4k\le 3n+o(n)$. Individual reference privacy gives $2k\le n+o(n)$ directly.
+[main.tex](main.tex) is self-contained LaTeX source with an inline bibliography. It uses the standard article class, geometry, amsmath, amssymb, amsthm, mathtools, booktabs, enumitem, microtype and hyperref. Cross-references and the table of contents require multiple passes when typeset.
 
-Sections 9–11 and Appendix A achieve $3/8-\xi$ with error at most $2^{-n^{1/2000}}$. The construction uses a **finite existential family of public rotations**. No efficient implementation is claimed. Storing the left share diagonally gives the same lower bound for unrestricted QQ tampering in this model.
+- Sections 1–2 define the model, state Theorems 1–3 and prove the converses. Lemma 4 and Proposition 5 handle arbitrary QQ splits. Proposition 6 treats balanced CQ.
+- Sections 3–5 reduce whole channels to tracial form and develop the common extraction and authentication estimates.
+- Sections 6–10 construct the CQ codes, including the private mask, the logical algebra argument and the public Clifford rotations.
+- Sections 11–16 construct the QQ code and prove a channel comparison for arbitrary inputs and references.
+- Section 17 specifies the scope of the finite checks.
 
-**The unrestricted QQ capacity remains open between $3/8$ and $1/2$.** Appendix B gives a separate QQ construction approaching $1/2$. Its subnormalized accepting map on unchanged headers is diamond-close to a scalar multiple of the identity. The changed-header comparison requires both returns to be fixed before either quantum block is touched. One side may retain at most $P^{24}$ control qubits, including its header information, and the message marginal must satisfy $\rho_M\le 2^{P^8/16}I/2^k$, where $P=2^{\lceil (\log_2 n)/1000\rceil}$. A normalized Bell input satisfies the marginal condition.
+This version extends [version 1.0.0](https://doi.org/10.5281/zenodo.25824398). Section 1 identifies the results inherited from that version, the restricted hypotheses removed from its near-half-rate analysis, and the relationship to our classical entangled and commuting-operator companion preprints ([10.5281/zenodo.25820357](https://doi.org/10.5281/zenodo.25820357) and [10.5281/zenodo.25821621](https://doi.org/10.5281/zenodo.25821621)). The bibliography gives the published comparisons and operator-algebra sources.
 
-## Reproduction and scope
+## Reproducing the finite checks
 
-Check the six distributed files before rebuilding. Recompilation can change the PDF checksum. Run the commands from this directory with Python 3, NumPy and Tectonic installed.
+From the directory containing [verify.py](verify.py), run the following command with Python 3.9 or later.
 
 ```sh
-shasum -a 256 -c SHA256SUMS.txt
-python3 verify.py
-tectonic main.tex
+python3 -I -B -W error verify.py
 ```
 
-The program was tested with Python 3.8.10 and NumPy 1.24.4. Run with assertions enabled. The numerical tests use fixed seeds 658377 and 862 and comparison tolerances of $2\times10^{-10}$. The second suite contains 17 checks using integers and rational arithmetic.
+The program uses the standard library, requires no data files or network access and keeps assertions enabled. A successful run exits with status 0 and ends with `PASS. All finite checks completed.` Integer and fraction tests are exact. The numerical matrix tests use fixed seeds (658377, 862, 874119, 130247 and 55304), with primary comparison tolerances of \(2\times10^{-10}\) and \(3\times10^{-9}\). Spectral routines check their own residuals.
 
-- Finite matrix tests cover Choi blocks, compression and fresh dilation, opposite multiplication, and selected bounds on channel differences. Two-layer recovery is checked on 80 Kraus pairs with an independently constructed inverse.
-- The field test distinguishes the trace-dual basis from the primal basis on 65,536 cases over $\mathbb F_{16}$. A constant Pauli observable detects omission of a nonce character. A numerical example tests both labelled and unlabelled hash errors with noncommuting projections.
-- The rational tests include Pauli Fourier sums, a matrix-algebra extension, prefix projections, sharing and exponent calculations. The correlated-return example checks a factorization and a depolarizing average. The two rational hash examples check only the effect. Section 12 details the scope.
+| Test group | Selected checks |
+| --- | --- |
+| Channel and rational checks | Whole Choi matrices, corner compression, fresh dilation, recovery, field coordinates, ordered cuts, coherent interference and hashing |
+| QQ | Projected nullspaces, Gram entries and coefficient sums, composition of right actions, 16 ordered pairs of coherent basis changes, crossed reference legs, field differences, four complementary checks and polynomial filters |
+| CQ | Forward and inverse Clifford gates, all 67 two-qubit Pauli subspaces, weighted Fourier transforms, shears, tag counts, channel transposes and cutoff refilling |
+| Independence and budgets | A basis-dependent laboratory flag as a negative control and 24 sample evaluations of the revised length formulas |
+| Converse | Noncommuting spectral cutoff, 120 Pauli frames, 256 two-copy swap entries, exact mean squared trace norm \(1/2560\), transmission twirl, centered correlations, Schmidt overlap and CQ sign flip |
 
-These are finite regression tests. The infinite-dimensional reduction, uniform concentration, asymptotic security and capacity statements are proved analytically. The program does not optimize over all tampering operations.
+These tests check finite identities and examples. They cannot establish asymptotic security, optimize over arbitrary attacks or determine a minimum usable block length. The rectangular calculation checks entry conversion and Gram coefficient sums. The proof supplies the norm bound. The index test counts field differences. The common unitary in the proof gives orthogonality. The mean squared trace norm above is an average over the 120 frames. The two-copy swap average agrees with its Haar counterpart.
 
-## Related classical results
+## Citation and license
 
-- [Near-Half-Rate Classical Split-State Non-Malleable Codes Against Arbitrary Entangled Quantum Tampering](https://doi.org/10.5281/zenodo.25820358)
-- [Near-Half-Rate Classical Split-State Non-Malleable Codes Under Commuting-Operator Tampering](https://doi.org/10.5281/zenodo.25821621)
+[CITATION.cff](CITATION.cff) gives the authors, repository and concept identifier. [.zenodo.json](.zenodo.json) supplies deposit metadata. The concept DOI identifies all versions. The version 1.0.0 DOI identifies only the earlier deposit.
+
+Released under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
