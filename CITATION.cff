@@ -1,5 +1,5 @@
 cff-version: "1.2.0"
-message: "Please cite version 3.1.0 of the manuscript and its companion verification program. The DOI identifies the series."
+message: "Please cite version 3.2.0 of the manuscript and its companion verification program. The DOI identifies the series."
 type: software
 title: "Exact Capacities and Pure-Exponential Error for Quantum Split-State Non-Malleable Codes against Commuting Operators"
 authors:
@@ -10,7 +10,7 @@ authors:
   - given-names: Peiwei
     family-names: Wu
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "3.1.0"
+version: "3.2.0"
 date-released: "2026-12-31"
 repository-code: "https://github.com/zxcipo753/commuting-operator-full-quantum-split-state-nmc-and-capacity"
 license: "MIT"

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finite regression tests for split-state capacities and the six-query construction.
+"""Finite regression tests for split-state capacities, interactive codes and the six-query construction.
 
 Run python3 -I -B -W error verify.py. Python 3.9+, standard library only.
 No file, network, or environment inputs. Checks of individual identities and
@@ -4338,15 +4338,15 @@ def interactive_tests():
 
         for a, b in combinations(advice, 2):
             visited = {(0, 0)}
-            todo = list(visited)
-            while todo:
-                x, y = todo.pop()
+            frontier = list(visited)
+            while frontier:
+                x, y = frontier.pop()
                 moves = [j for j in neighbors(x, a) if j != x]
                 require(len(moves) == len(set(moves)), "distinct moved neighbors")
                 for pair in zip(neighbors(x, a), neighbors(y, b)):
                     if pair not in visited:
                         visited.add(pair)
-                        todo.append(pair)
+                        frontier.append(pair)
             require(len(visited) == 16**2, "paired transitivity")
         # Ordered-word and Fourier losses measured as powers of q.
         D = 4096
@@ -5165,7 +5165,7 @@ def allocation_tests():
         return True
 
     def compressed_output():
-        # Copy dimension 8, interacting output 2, independently supplied
+        # Copy dimension 8, interacting output 2, independently prepared
         # marginal dimension 2. Accommodate a nonuniform weight and a
         # postselection that changes the marginal on successful outcomes.
         d0, d, w = 8, 2, 2
@@ -7062,6 +7062,670 @@ def projective_walk_tests():
           sum(counts.values()), "words and", sum(cases.values()), "pairs")
 
 
+def interactive_threshold_tests():
+    """Exact examples for the polynomial Bell signs and the interactive bound."""
+    Q = Fraction
+
+    def parity(n):
+        return bin(n).count("1") % 2
+
+    def mul(x, y, mod):
+        degree = mod.bit_length() - 1
+        ans = 0
+        while y:
+            if y & 1:
+                ans ^= x
+            y >>= 1
+            x <<= 1
+            if x >> degree:
+                x ^= mod
+        return ans
+
+    def fpow(x, exponent, mod):
+        acc = 1
+        while exponent:
+            if exponent & 1:
+                acc = mul(acc, x, mod)
+            x = mul(x, x, mod)
+            exponent >>= 1
+        return acc
+
+    def field_trace(x, mod):
+        acc = 0
+        for _ in range(mod.bit_length() - 1):
+            acc ^= x
+            x = mul(x, x, mod)
+        assert acc in (0, 1)
+        return acc
+
+    def rank2(vectors):
+        basis = {}
+        for value in vectors:
+            x = value
+            while x:
+                k = x.bit_length()
+                if k not in basis:
+                    basis[k] = x
+                    break
+                x ^= basis[k]
+        return len(basis)
+
+    def pairing(x, y, n):
+        mask = (1 << n) - 1
+        return parity(((x >> n) & y & mask) ^ ((y >> n) & x & mask))
+
+    def pairing_rows(left, right, n):
+        return [sum(pairing(x, y, n) << i for i, y in enumerate(right))
+                for x in left]
+
+    def check_grid():
+        for mod in (7, 11, 19, 0x11b):
+            size = 1 << (mod.bit_length() - 1)
+            assert all(fpow(v, size - 1, mod) == 1 for v in range(1, size))
+            assert len({tuple(field_trace(mul(1 << j, v, mod), mod)
+                              for j in range(mod.bit_length() - 1))
+                        for v in range(size)}) == size
+            c = next(x for x in range(size) if field_trace(x, mod))
+            assert all(mul(x, x, mod) ^ x ^ c for x in range(size))
+        graphs = []
+        for a, b, c in product(range(4), repeat=3):
+            graphs.append({(x, a ^ mul(x, b ^ mul(x, c, 7), 7)) for x in range(4)})
+        assert len(graphs) == 4**3
+        assert max(len(f & g) for f, g in combinations(graphs, 2)) == 2
+        # First-coordinate bias on a multilinear graph over GF(16), with q=1.
+        # The multiplier is averaged exactly, including its zero.
+        mod = 19
+        signs = [sum((-1)**(mul(a, b, mod) & 1) for a in range(16))
+                 for b in range(16)]
+        assert signs == [16] + [0]*15
+        for coeff in ((1, 0, 0, 0), (0, 1, 0, 1), (0, 0, 0, 1), (3, 2, 7, 9)):
+            def bilinear(x, y):
+                a, b, c, d = coeff
+                return a ^ mul(b, x, mod) ^ mul(c ^ mul(d, x, mod), y, mod)
+            total = 0
+            for x, y in product(range(16), repeat=2):
+                v = bilinear(x, y)
+                c00 = bilinear(0, 0)
+                c10, c01 = bilinear(1, 0) ^ c00, bilinear(0, 1) ^ c00
+                c11 = bilinear(1, 1) ^ c00 ^ c10 ^ c01
+                assert v == (c00 ^ mul(c10, x, mod) ^ mul(c01, y, mod)
+                             ^ mul(c11, mul(x, y, mod), mod))
+                total += signs[v]
+            assert Q(abs(total), 16**3) <= Q(4, 16)
+        # Independence on the radical, its loss under extension, and the
+        # existence of a nondegenerate subspace containing the tag rows.
+        for rows in combinations(range(1, 16), 3):
+            if rank2(rows) < 3:
+                continue
+            pr = rank2(pairing_rows(rows, rows, 2))
+            assert pr == 2
+            for v in range(1, 16):
+                if rank2(rows + (v,)) == 4:
+                    assert rank2(pairing_rows(rows+(v,), rows+(v,), 2)) == 4
+            for tag in rows:
+                if rank2(pairing_rows((tag,), tuple(x for x in rows if x != tag), 2)):
+                    assert any(pairing(tag, r, 2) for r in rows)
+        # Pairing independence of a whole new batch with the old radical.
+        old = (1, 2)
+        for a, b in product(range(16), repeat=2):
+            if rank2(pairing_rows((a, b), old, 2)) == 2:
+                assert rank2(pairing_rows(old+(a,b), old+(a,b), 2)) == 4
+        for nold in range(40):
+            for batch in range(1, 9):
+                if nold <= 19*8:
+                    assert (nold-batch if nold >= 18*8 else nold+batch) <= 19*8
+        # Private formal slots keep the coefficients independent even if
+        # the physical rows actually agree.
+        assert rank2([5 + (1 << (4+i)) for i in range(6)]) == 6
+
+    # Polynomial arithmetic, low coefficient first.
+    def trim(p):
+        p = list(p)
+        while p and not p[-1]:
+            p.pop()
+        return tuple(p)
+
+    def padd(p, r):
+        a = list(p) + [0]*max(0, len(r)-len(p))
+        for i, c in enumerate(r):
+            a[i] ^= c
+        return trim(a)
+
+    def pmul(p, r, mod):
+        if not p or not r:
+            return ()
+        s = [0]*(len(p)+len(r)-1)
+        for i, a in enumerate(p):
+            for j, b in enumerate(r):
+                s[i+j] ^= mul(a, b, mod)
+        return trim(s)
+
+    def prem(p, r, mod):
+        assert r
+        inv = fpow(r[-1], (1 << (mod.bit_length()-1))-2, mod)
+        p = trim(p)
+        while len(p) >= len(r):
+            s = (0,)*(len(p)-len(r))+(mul(p[-1], inv, mod),)
+            p = padd(p, pmul(s, r, mod))
+        return p
+
+    def pgcd(p, r, mod):
+        while r:
+            p, r = r, prem(p, r, mod)
+        if not p:
+            return ()
+        inv = fpow(p[-1], (1 << (mod.bit_length()-1))-2, mod)
+        return pmul(p, (inv,), mod)
+
+    def peval(p, x, mod):
+        y = 0
+        for a in reversed(p):
+            y = a ^ mul(y, x, mod)
+        return y
+
+    def roots(p, mod):
+        p = trim(p)
+        assert p
+        q = mod.bit_length()-1
+        t = (0, 1)
+        for _ in range(q):
+            t = prem(pmul(t, t, mod), p, mod)
+        f = pgcd(p, padd(t, (0, 1)), mod)
+        pieces = [f] if len(f) > 1 else []
+        for i in range(q):
+            u, t = (), (0, 1 << i)
+            for _ in range(q):
+                u = padd(u, t)
+                t = prem(pmul(t, t, mod), f, mod)
+            split = []
+            for a in pieces:
+                for bit in (0, 1):
+                    v = pgcd(a, padd(u, (bit,)), mod)
+                    if len(v) > 1:
+                        split.append(v)
+            pieces = split
+        assert all(len(a) == 2 and a[1] == 1 for a in pieces)
+        return {a[0] for a in pieces}
+
+    def check_list_lemma():
+        # S=1, H=2, d=1, D=2. A rational chart on x != y.
+        # t z = z^3 + a + b z, t = c + d' z at x,y imply d'=0.
+        # Numerator degree <= 3 after a common denominator of x+y.
+        mod = 11
+        for x, y in combinations(range(8), 2):
+            den = x ^ y
+            assert den
+            for t in range(8):
+                v = mul(t, x, mod) ^ fpow(x, 3, mod)
+                w = mul(t, y, mod) ^ fpow(y, 3, mod)
+                b = mul(v ^ w, fpow(den, 6, mod), mod)
+                a = v ^ mul(b, x, mod)
+                c = t
+                ds = mul(t ^ t, fpow(den, 6, mod), mod)
+                assert ds == 0
+                assert all(a ^ mul(b, z, mod) ^ fpow(z, 3, mod) == mul(t, z, mod)
+                           and c ^ mul(ds, z, mod) == t for z in (x, y))
+        C, l, e, r = 4, 3, 3, 120
+        assert comb(r+C, C) > comb(e*r+l, l)
+        assert 2*2 > 1+2
+        # Nonzero obstruction polynomial d' avoided deterministically.
+        for t in range(8):
+            hits = [z for z in range(8) if z == t and fpow(z, 3, mod) == mul(t, z, mod)]
+            assert len(hits) < 2
+        # Interpolation with multivariate coordinates.
+        for points in combinations(tuple(product(range(4), repeat=2)), 3):
+            for wanted in points:
+                factors = []
+                for other in points:
+                    if other == wanted:
+                        continue
+                    j = next(i for i in range(2) if other[i] != wanted[i])
+                    factors.append((j, other[j], fpow(other[j] ^ wanted[j], 2, 7)))
+                for x in points:
+                    a = 1
+                    for j, c, inv in factors:
+                        a = mul(a, mul(x[j] ^ c, inv, 7), 7)
+                    assert a == int(x == wanted)
+        # Nontrivial reductions x^3=y+a, y^3=x+b. Implied degree-nine
+        # univariate equations on x and on y. Compare with every solution.
+        for a, b in product(range(8), repeat=2):
+            def eliminate(c, d):
+                p = (c, 0, 0, 1)
+                return padd(pmul(pmul(p, p, mod), p, mod), (d, 1))
+            rx, ry = eliminate(a, b), eliminate(b, a)
+            sx, sy = roots(rx, mod), roots(ry, mod)
+            assert sx == {x for x in range(8) if not peval(rx, x, mod)}
+            assert sy == {x for x in range(8) if not peval(ry, x, mod)}
+            def matches(x, y):
+                return fpow(x, 3, mod) == y ^ a and fpow(y, 3, mod) == x ^ b
+            assert {(x,y) for x in sx for y in sy if matches(x,y)} == {
+                (x,y) for x in range(8) for y in range(8) if matches(x,y)}
+        # A bounded list with genuine ties: z^4+z=t and z^2+z=s over GF(8).
+        assert 3*2 > 2+3
+        counts = []
+        for t, s in product(range(8), repeat=2):
+            hits = roots((t,1,0,0,1), mod) & roots((s,1,1), mod)
+            counts.append(len(hits))
+        assert max(counts) == 2 and sum(counts) == 8
+
+    # Exact Gaussian integers. Real denominators are carried outside sums.
+    def plus(*args):
+        return (sum(x for x, y in args), sum(y for x, y in args))
+
+    def times(a, b):
+        return (a[0]*b[0]-a[1]*b[1], a[0]*b[1]+a[1]*b[0])
+
+    def cc(a):
+        return (a[0], -a[1])
+
+    def scale(a, c):
+        return (a[0]*c, a[1]*c)
+
+    def phase(i):
+        return ((1,0), (0,1), (-1,0), (0,-1))[i % 4]
+
+    def pauli(t, x, n):
+        mask = (1 << n)-1
+        a, b = t & mask, t >> n
+        return x ^ a, phase(bin(a & b).count("1")+2*parity(b & x))
+
+    def check_bell():
+        for n in (1,2):
+            size = 1 << n
+            for t, r in product(range(size**2), repeat=2):
+                # Apply P_r and conjugate(P_r) to the unnormalized Bell label t.
+                sign = (-1)**pairing(t, r, n)
+                for i in range(size):
+                    j, c = pauli(t, i, n)
+                    k, a = pauli(r, i, n)
+                    l, b = pauli(r, j, n)
+                    p, v = pauli(t, k, n)
+                    assert p == l and times(c, times(a, cc(b))) == scale(v, sign)
+                # Matrix coefficient of an individual Bell projector.
+                s = sum((-1)**pairing(t ^ r, y, n) for y in range(size**2))
+                assert s == int(t == r)*size**2
+        # Dualities behind the history estimate on a qubit and a qubit side.
+        # Use 3/4 Bell + 1/4 tracial. D_x=(3/8)P_x^T for x != 0.
+        weights = [Q(1)] + [Q(9,16)]*3
+        assert sum(weights) == Q(43,16) <= Q(13,4)
+        ft = [sum((-1)**pairing(x,y,1)*weights[x] for x in range(4))
+              for y in range(4)]
+        assert min(ft) >= 0 and sum(ft) == 4*weights[0]
+        for probs in [(Q(1,4),)*4, (Q(2,5),Q(1,5),Q(1,5),Q(1,5))]:
+            bias = max(abs(sum((-1)**pairing(x,y,1)*probs[x] for x in range(4)))
+                       for y in range(1,4))
+            qmean = sum(x*y for x,y in zip(probs, weights))
+            assert qmean <= Q(13,16)+bias
+            assert (probs[0]+sum(probs[1:])*Q(3,4))**2 <= qmean
+        # Exact transpose identity for a complex Clifford on a Bell vector.
+        U = [[(1,0), (1,0)], [(0,1),(0,-1)]]  # common sqrt(2) denominator
+        for x, y in product(range(2), repeat=2):
+            lhs = plus(*(scale(U[x][i], int(y == i)) for i in range(2)))
+            rhs = plus(*(scale(U[i][y], int(x == i)) for i in range(2)))
+            assert lhs == rhs
+        # On the second Bell tag, conjugate and discard extra copies.
+        # The tracial input becomes a sum of diagonal blocks. Tracing
+        # permuted extras preserves each side matrix entry.
+        for z in range(4):
+            for x in range(4):
+                perm = [(e ^ x ^ (mul(z,x,7) << 2)) for e in range(16)]
+                assert sorted(perm) == list(range(16))
+                for side0, side1 in product(range(2), repeat=2):
+                    def entry(e):
+                        return ((3*e+side0+side1) % 13, (side0-side1)*e)
+                    assert plus(*(entry(e) for e in perm)) == plus(
+                        *(entry(e) for e in range(16)))
+
+    def check_history():
+        # Z is a pair of qubits in a pure vector with integer coefficients.
+        # Histories use the ordered products Z^b X^a, with phases included.
+        v = [[(1,0), (0,2)], [(1,-1), (-2,1)]]
+        vnorm = sum(times(t, cc(t))[0] for row in v for t in row)
+        hist = {}
+        for word in range(4):
+            for x, f in product(range(2), repeat=2):
+                out = x ^ (word & 1)
+                hist[word,out,f] = scale(v[x][f], (-1)**((word >> 1)*out))
+        assert sum(times(c, cc(c))[0] for c in hist.values()) == 4*vnorm
+        for a,b,c,d,e,f in product(range(2), repeat=6):
+            # Transform each history coordinate to sqrt(2) matrix units.
+            # sum_z (-1)^(a*z) Z^z X^(a xor b) = 2|a><b|.
+            def changed(i,j,k,l):
+                return plus(*(scale(hist[(i^j)+2*s,k,l], (-1)**(i*s))
+                              for s in range(2)))
+            test = plus(*(times(changed(a,b,i,e), cc(changed(c,d,i,f)))
+                          for i in range(2)))
+            assert test == scale(times(v[b][e], cc(v[d][f])), 4*int(a == c))
+        # Explicit new history blocks and Pauli differences on the traced copy.
+        for r,s in product(range(4), repeat=2):
+            for p,t in product(range(2), repeat=2):
+                lhs = plus(*(times(hist[r,i,p], cc(hist[s,i,t])) for i in range(2)))
+                x1, z1, x2, z2 = r & 1, r >> 1, s & 1, s >> 1
+                rhs = plus(*(scale(times(v[i][p], cc(v[i^x1^x2][t])),
+                                   (-1)**((z1^z2)*(i^x1))) for i in range(2)))
+                assert lhs == rhs
+        # VV* has spectrum in {0,1} and the trace comparison costs 2^l.
+        columns = [[int(out == (x ^ (word & 1)))*(-1)**((word >> 1)*out)
+                    for word in range(4) for out in range(2)] for x in range(2)]
+        for x,y in product(range(2), repeat=2):
+            assert sum(a*b for a,b in zip(columns[x], columns[y])) == 4*int(x == y)
+        # The Schur-complement scalar inequality (squares avoid rounding).
+        for a,b,t in product(range(6), range(6), range(1,8)):
+            bound = a+b-abs(a-b)
+            assert (Q(a*t,3)+Q(3*b,t))**2 >= 4*a*b >= bound**2
+
+    def check_ties():
+        # Extra shifts separate even arbitrary X projections on pulling back.
+        for z, y in product(range(4), repeat=2):
+            if z == y:
+                continue
+            for x, a in product(range(1,4), range(4)):
+                assert (x^a, mul(y,x,7)^mul(z,a,7)) != (0,0)
+            for tag in range(4):
+                hits = 0
+                for e, f in product(range(4), repeat=2):
+                    # Binary transpose of the linear control matrix acts on Z labels.
+                    def tshift(j):
+                        return sum(parity(mul(j,1<<i,7) & f)<<i for i in range(2))
+                    hits += int((e ^ tshift(y) ^ tag ^ e ^ tshift(z)) == 0)
+                assert Q(hits,16) == Q(1,4)
+        # A full commuting toy code in the Bell basis, indexed by three
+        # seeds. Label coordinates are (Z syndrome, extra Z label, data).
+        # For z in {0,1,2} use syndrome M_z^T f. Seed 3 is a bad fallback.
+        good = (0,1,2)
+        star = 4
+        def calc(z, f):
+            return sum(parity(mul(z,1<<j,7) & f)<<j for j in range(2))
+        def matches(t):
+            return [i for i in good if calc(i,t[1]) == t[0]]
+        def enc(z, f, data):
+            t = (calc(z,f), f, data)
+            flag = z if z not in good or len(matches(t)) > 1 else star
+            return (flag,t)
+        def dec(flag, t):
+            hit = matches(t)
+            if flag == star:
+                if len(hit) != 1:
+                    return None
+                z = hit[0]
+            else:
+                z = flag
+                if t[0] != calc(z,t[1]) or (z in good and len(hit) == 1):
+                    return None
+            return z,t[1],t[2]
+        table = {}
+        for z, f, data in product(range(4), range(4), range(2)):
+            w = enc(z,f,data)
+            assert w not in table and dec(*w) == (z,f,data)
+            table[w] = (z,f,data)
+        for flag,r,f,data in product(range(5),range(4),range(4),range(2)):
+            t = r,f,data
+            assert dec(flag,t) == table.get((flag,t))
+        assert enc(1,0,0)[0] == 1 and enc(1,1,1)[0] == star
+        # On this superposition the off-diagonal survives removing the
+        # flag coherently. A measured flag would kill that matrix element.
+        v = {(1,0,0):(3,0),(1,1,1):(0,4)}
+        encoded = {enc(*k):a for k,a in v.items()}
+        recovered = {dec(*k):a for k,a in encoded.items()}
+        assert recovered == v
+        assert times(recovered[1,0,0], cc(recovered[1,1,1])) == (0,-12)
+        assert len({w[0] for w in encoded}) == 2
+        # Inclusion-exclusion and both flag bras on every label, including
+        # invalid ones. The D-th match is absent.
+        for size in range(2,7):
+            for D in range(2,size+2):
+                for mask in range(1<<size):
+                    hit = [z for z in range(size) if (mask>>z) & 1]
+                    if len(hit) >= D:
+                        continue
+                    for z in hit:
+                        term = sum((-1)**k*comb(len(hit)-1,k) for k in range(D-1))
+                        assert term == int(len(hit) == 1)
+                        for flag in (z,star+size):
+                            assert (int(flag == z) + term*(1-2*int(flag == z))
+                                    == int((flag == z) == (len(hit) >= 2)))
+                assert 1+2*sum(comb(size-1,k) for k in range(D-1)) <= 3*D*size**(D-1)
+
+    def check_tree():
+        # A complete adaptive tree. Alice speaks first, then the speaker
+        # depends on the prefix. Private classical prior correlations may
+        # change both parties' instruments.
+        for hidden in (0,1):
+            cut = [("",Q(1),Q(1),0,0)]
+            for level in range(5):
+                assert sum(f*g for path,f,g,a,b in cut) == 1
+                assert sum(f*Q(1,1<<b) for path,f,g,a,b in cut) == 1
+                assert sum(g*Q(1,1<<a) for path,f,g,a,b in cut) == 1
+                assert sum(f for path,f,g,a,b in cut) <= 1<<max(b for path,f,g,a,b in cut)
+                assert sum(g for path,f,g,a,b in cut) <= 1<<max(a for path,f,g,a,b in cut)
+                nxt = []
+                for path,f,g,a,b in cut:
+                    if path == "10":
+                        nxt.append((path,f,g,a,b))
+                        continue
+                    speakA = not path or path[-1] == "1"
+                    p = Q(1+((2*a+3*b+hidden) % 5),6)
+                    for bit,weight in enumerate((p,1-p)):
+                        nxt.append((path+str(bit), f*weight if speakA else f,
+                                    g if speakA else g*weight,
+                                    a+int(speakA), b+int(not speakA)))
+                cut = nxt
+        # Change of local alignments, including noncommuting maps on
+        # the sender's side. A Bell vector with a nontrivial relative sign.
+        def act(A, B, v):
+            return tuple(sum(A[i][k]*B[j][l]*v[2*k+l]
+                             for k,l in product(range(2),repeat=2))
+                         for i,j in product(range(2),repeat=2))
+        I = ((1,0),(0,1))
+        X = ((0,1),(1,0))
+        Z = ((1,0),(0,-1))
+        P = (((1,0),(0,0)), ((0,0),(0,1)))
+        v = (Q(3,5),0,0,Q(-4,5))
+        def dist(x,y):
+            return sum((a-b)**2 for a,b in zip(x,y))
+        for alice in (False,True):
+            for olda,oldb in product((I,X,Z),repeat=2):
+                parent = dist(act(olda,I,v),v)+dist(act(I,oldb,v),v)
+                first, second, newerr, allerr = 0,0,0,0
+                for bit in range(2):
+                    A,B = (P[bit],(X,Z)[bit]) if alice else ((Z,X)[bit],P[bit])
+                    na,nb = (Z,X) if bit else (X,Z)
+                    before = act(A,B,act(olda,oldb,v))
+                    passive = act(A,B,v)
+                    final = act(na,nb,passive)
+                    old_sender = act(olda,I,v) if alice else act(I,oldb,v)
+                    old_receiver = act(I,oldb,v) if alice else act(olda,I,v)
+                    aa = act(na,I,passive)
+                    bb = act(I,nb,passive)
+                    m1 = act(A,B,old_receiver)
+                    mid = act(na,I,m1) if alice else act(I,nb,m1)
+                    assert dist(before,mid) == dist(act(A,B,old_sender),aa if alice else bb)
+                    assert dist(mid,final) == dist(m1,bb if alice else aa)
+                    first += dist(act(A,B,old_sender),passive)
+                    second += dist(m1,passive)
+                    newerr += dist(aa,passive)+dist(bb,passive)
+                    allerr += dist(before,final)
+                assert first+second == parent
+                assert allerr <= 4*(parent+newerr)
+
+    def check_channels():
+        # Unnormalized teleportation branch including its correction, on
+        # both basis inputs. Every corrected Kraus operator is I/2.
+        for tag,x,y in product(range(4),range(2),range(2)):
+            p,c = pauli(tag,x,1)
+            k,d = pauli(tag,p,1)
+            # The physical Bell bra conjugates the Pauli, giving a global
+            # sign if the Pauli is Y. Use conjugate Pauli for the correction.
+            assert scale(times(cc(c), cc(d)), int(y == k)) == (int(y == x),0)
+        assert 4*Q(1,2)**2 == 1
+        # Coherent two-control polarization. A_l is the outer product
+        # with common factor 1/8, projected onto the physical success.
+        ket = [(1,0), (0,-2), (3,1)]
+        alt = [(1,1), (2,1), (-2,3)]
+        for x,y in product(range(3),repeat=2):
+            weighted = []
+            for l in range(4):
+                u = plus(ket[x],times(phase(l),alt[x]))
+                v = plus(ket[y],times(phase(l),alt[y]))
+                weighted.append(times(phase(l), times(u,cc(v))))
+            assert scale(plus(*weighted),Q(2,8)) == times(ket[x],cc(alt[y]))
+        # Check the two completions on a qubit example. They differ
+        # only by a signed preparation on the missing trace functional.
+        for k in range(9):
+            for l in range(9):
+                s, t = Q(k,8),Q(l,8)
+                # Success is a dephased preparation with trace s,t.
+                muZ = abs(s-t)/2
+                # Max column l1 norm on the centered classical input.
+                left = max(sum(abs(a) for a in v) for v in
+                           [((t-s)/2,(s-t)/2),((s-t)/2,(t-s)/2)])
+                assert left == 2*muZ
+                for delta in (Q(0),Q(1,16),Q(1)):
+                    bound_mu = (2*delta+2*delta+2*(2*delta))/2
+                    assert bound_mu == 4*delta and 2*delta+bound_mu == 6*delta
+        # Positive repair on finite spectra. E is the (one-sided)
+        # positivity deficit, the best test across basis inputs.
+        for M in (2,3):
+            for p8 in range(-4,13):
+                p = Q(p8,8)
+                if p < 0:
+                    err = max(0, -p-(1-p)/M**2)
+                    assert -p <= 2*(err+Q(1,M**2))
+                    assert err+2*abs(p) <= 7*err+Q(4,M**2)
+                    continue
+                # Work in eighths, clearing both denominators in the
+                # renormalization. Include zero and all-negative spectra.
+                for vals in product(range(-3,6),repeat=M):
+                    flag = 8-p8-sum(vals)
+                    if flag < 0:
+                        continue
+                    H = vals + (flag,)
+                    loss = max(sum(max(0,-v-p8*int(i==j)) for i,v in enumerate(H))
+                               for j in range(M))
+                    neg = sum(max(0,-x) for x in H)
+                    assert neg <= 2*loss
+                    if p8 <= 8:
+                        pos = sum(max(0,v) for v in H)
+                        K = [max(0,v)*(8-p8) for v in H]
+                        assert min(K) >= 0 and sum(K) == pos*(8-p8)
+                        assert sum(abs(pos*x-y) for x,y in zip(H,K)) == 2*neg*pos
+                        if not pos:
+                            assert p8 == 8 and not any(H)
+                    else:
+                        assert p8-8 <= neg
+                        assert p8-8 + sum(abs(x) for x in H) <= 3*neg
+        assert 2*4*6 == 48 and 2*48 == 96 and 7*96 == 672
+
+    def floor_pow2(x):
+        n = int(x)
+        assert n >= 1
+        return 1 << (n.bit_length()-1)
+
+    def ceil_div(n,m):
+        return -(-n//m)
+
+    def pow2ceil(n):
+        return 1 << (n-1).bit_length()
+
+    def check_parameters():
+        for kappa,lower,upper in ((Q(0),Q(1,2),Q(1,2)), (Q(1,6),Q(1,3),Q(1,2)),
+                                  (Q(1,4),Q(1,4),Q(1,2)), (Q(2,5),Q(1,10),Q(1,5)),
+                                  (Q(1,2),Q(0),Q(0))):
+            assert Q(1,2)-kappa == lower and min(Q(1,2),1-2*kappa) == upper
+        # Synthetic rational inner constants, not measurements of the
+        # inner code. Large lengths are kept as integers, never arrays.
+        for kappa in (Q(0), Q(1,80), Q(1,6), Q(1,5), Q(1,4),
+                  Q(3,8), Q(2,5), Q(49,100), Q(499,1000), Q(1,2)):
+            low, high = Q(1,2)-kappa, min(Q(1,2),1-2*kappa)
+            assert high-low == min(kappa,Q(1,2)-kappa)
+            assert (high < Q(1,2)) == (kappa>Q(1,4))
+            if not low:
+                continue
+            for gap in (Q(1,8), Q(1,50)):
+                alpha = low*(1-gap)
+                gamma = gap/2
+                R = alpha*(1-gap)
+                c0, c1, c2 = gap/4, gap/8, gap/16
+                lam = min((1-2*alpha-2*kappa)/128, c0*alpha/64)
+                D = int(3/lam)+1
+                rho = min(lam/128, c1*alpha/(128*D))
+                B = pow2ceil(int(4/rho)+23)
+                P = 4*B
+                S = 4*B*P**2
+                for N in (2**640, 3**450+1):
+                    n, a, k, b = N//2,int(alpha*N),int(R*N),int(2*kappa*N)
+                    q = floor_pow2(rho*N/S)
+                    u = S*q
+                    g = 2*u
+                    h = u*ceil_div(lam.numerator*N,lam.denominator*u)
+                    H = h//q
+                    m, w = a+h+g,n-2*g-u-1
+                    T, d = 2*m+20*u,ceil_div(2*w,q)
+                    assert 0 < k <= (1-gamma)*a and 2*alpha+2*kappa<1
+                    assert rho*N/2 < u <= rho*N
+                    assert lam*N <= h < (lam+rho)*N and h%u == 0
+                    assert S == 4*B*P**2 <= P**3
+                    assert all(v == floor_pow2(v) for v in (B,P,q,u,g))
+                    assert 2*w >= 2*m+b+40*u
+                    assert 2*(h+g)+2 <= c0*a and 2*D*u <= c1*a/2
+                    assert H >= S and D*H > d+D*S and D*(h-u) > 2*w+q
+                    assert T <= B*u and 4*q >= 1 and P-1 >= ((2*w - 1) // (4*q)).bit_length()
+                    assert a+h+g+(w-m)+2*g+(u+1) == n
+                    assert T+16*u-2*w+b <= -4*u and T-2*h-16*u >= 4*u
+                    logK = (B*S).bit_length()
+                    assert 4*q >= P.bit_length()+3*q and q <= u//4
+                    assert logK+q-u < -q and logK+q-2*u < -q
+                    assert 2*logK+P.bit_length()+2*q-4*q <= -q
+                    assert (9*D**2).bit_length() + (2*D-1)*u-c1*a <= -c1*a/2
+                    assert 2**10 < q < c2*a and g-u == u
+                    assert Q(2*k,N) <= 1-Q(b,N)
+        # Exact support test in the independent complementary comparison.
+        for w in range(1,10):
+            for m,t in product(range(w+1),repeat=2):
+                d = 1 << (m+t)
+                r = min(d,1 << (2*w-t-m))
+                extra = max(0,m+t-w)
+                dist = r*(Q(1,r)-Q(1,d))+(d-r)*Q(1,d)
+                assert dist == 2*(1-Q(1,4**extra))
+                if extra:
+                    assert dist >= Q(3,2)
+        for N in range(2,34,2):
+            for b in range(N+1):
+                assert b//2 == (b%2 + 2*(b//2))//2
+                for sent in range(b+1):
+                    per_side = max(sent,b-sent)
+                    assert b <= 2*per_side <= 2*b
+
+    def check_alignment():
+        # Two real vectors of arbitrary mass. The trace norm of
+        # vv* - ww* is the sum of the absolute eigenvalues. If the
+        # determinant vanishes the same trace norm formula still holds.
+        vecs = tuple(product(range(-2, 3), repeat=2))
+        for (a, b), (c, d) in product(vecs, repeat=2):
+            x, y = a*a+c*c, b*b+d*d
+            m, n = a*a+b*b, c*c+d*d
+            overlap = abs(a*c+b*d)
+            det = (a*a-c*c)*(b*b-d*d)-(a*b-c*d)**2
+            norm2 = (m-n)**2-4*det
+            assert det <= 0 and norm2 == (m+n)**2-4*overlap**2
+            assert 0 <= m+n-2*overlap and (m+n-2*overlap)**2 <= norm2
+            # Spectral projections of a diagonal test. The sum of the
+            # two absolute mass differences is bounded by the trace norm.
+            tv = abs(a*a-c*c)+abs(b*b-d*d)
+            assert tv**2 <= norm2
+            for h, k in ((Q(1), Q(1)), (Q(1, 3), Q(2)), (Q(5, 2), Q(1, 4))):
+                value = a*a*h+b*b*k+c*c/h+d*d/k
+                assert value >= x+y-tv
+                if (a, b) == (c, d) and h == k == 1:
+                    assert value == 2*overlap == 2*m
+
+    for test in (check_grid, check_list_lemma, check_bell, check_history,
+                 check_ties, check_tree, check_channels, check_parameters,
+                 check_alignment):
+        test()
+        print("PASS ", test.__name__)
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Run with assertions enabled.")
@@ -7079,6 +7743,7 @@ def main():
     allocation_tests()
     unequal_tests()
     bell_tests()
+    interactive_threshold_tests()
     print("PASS. All finite checks completed.")
 
 

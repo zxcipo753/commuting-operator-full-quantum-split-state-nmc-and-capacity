@@ -52,15 +52,21 @@
 \newcommand{\polylog}{\operatorname{polylog}}
 \allowdisplaybreaks[2]
 \title{Exact Capacities and Pure-Exponential Error for Quantum Split-State Non-Malleable Codes against Commuting Operators}
-\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}}
-\and Peiwei Wu}
+\author{Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
 \date{December 31, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We determine the zero-communication capacity of quantum split-state non-malleable codes for every fixed number of shares $t\ge2$. If $a,c$ are the two largest storage fractions, the answer is $\min\{1-(a+c)/2,\,2(1-a)\}$. The rate for two shares with smaller fraction $b$ is therefore $\min\{1/2,2b\}$. For a classical and a quantum share of equal size the capacity is $3/8$. At every fixed positive rate gap the codes have exact recovery, uniform polynomial-time encoding and decoding, and pure exponential error $2^{-\Omega(N)}$ in total storage $N$. A single family can approach capacity with a vanishing exponent coefficient.
+We determine the zero-communication capacity of quantum split-state non-malleable codes for every fixed $t\ge2$. If $a,c$ are the two largest storage fractions, then $C_t(\alpha)=\min\{1-(a+c)/2,\,2(1-a)\}$. Equal shares give $1-1/t$. A single family takes just the integer widths, without a rate-gap parameter $\xi$, and approaches capacity with negligible error. For one classical and one quantum share of equal size the capacity is $3/8$.
 
-For two equal quantum shares allowing interactive communication of $\kappa N+o(N)$ qubits, counting two classical bits as one qubit, we prove positive rate for every $\kappa<1/6$. In particular the lower bound $(1/2-3\kappa)/8$ holds by existence, and $(1/2-3\kappa)/10$ is efficient on $[1/10,1/6)$. The error at fixed slack is again exponentially small. We compare the decoded channel in full diamond norm with one mixture of identity and replacement. The laboratories may have arbitrary infinite-dimensional commuting resources. We assume neither a finite trace nor Connes embeddability.
+For two equal quantum shares we allow interaction in both directions, with a total budget of $\kappa N+o(N)$ qubits in units of two classical bits per qubit. We prove
+\[
+ \tfrac12-\kappa\ \le\ C_2(\kappa)\ \le\ \min\{\tfrac12,1-2\kappa\}
+ \qquad (0\le\kappa\le\tfrac12).
+\]
+The first zero is exactly $\kappa_* = 1/2$. The exact curve remains open for $0<\kappa<1/2$. A polynomial system bounds the number of matching seeds for every returned Bell label. A coherent flag resolves ties without measuring the payload.
+
+At every fixed positive rate strictly below the stated capacities or the interactive lower bound, the codes have uniform polynomial-time encoding and decoding, exact recovery and pure exponential error $2^{-\Omega(N)}$ in total storage $N$. We compare the decoded channel in full diamond norm with a single mixture of identity and replacement. The commuting-operator model $\qc$ allows infinite-dimensional resources without a finite trace or a Connes embedding assumption.
 \end{abstract}
 \newpage
 {\small
@@ -71,6 +77,8 @@ For two equal quantum shares allowing interactive communication of $\kappa N+o(N
 \newpage
 \section{Model and results}\label{sec:intro}
 A split-state code distributes a message among laboratories that return systems of prescribed sizes. If the laboratories can exchange a few bits before they return their shares, which guarantees survive? Two different issues arise. The number of possible transcripts can consume the entire error exponent. Even a single transcript can have an input-dependent probability, so conditioning on it may destroy the channel comparison. We keep the accepted part of each branch unnormalized and combine the branches only at the end.
+
+Without communication the two largest storage fractions determine the answer for every fixed $t\ge2$. Theorem~\ref{thm:vector} gives $C_t(\alpha)=\min\{1-(a+c)/2,2(1-a)\}$, and Corollary~\ref{cor:slow} gives a single family that needs only the widths. With two equal shares, a budget of $\kappa$ qubits per stored qubit leaves every fixed rate below $1/2-\kappa$ attainable for $0\le\kappa<1/2$. Theorem~\ref{thm:interact} locates the first zero at $\kappa_*=1/2$. At an interior budget the remaining interval is $[1/2-\kappa,\min\{1/2,1-2\kappa\}]$. Both fixed-gap constructions are uniform polynomial time, with exact recovery and full diamond error $2^{-\Omega(N)}$.
 
 Each laboratory acts on its entire share and its part of an input-independent resource. The observer sees the decoded output, including failure, and a message reference. Private environments and transcripts are discarded. A header is a field on a wire. An operation may generate a returned label coherently from all its inputs.
 
@@ -149,21 +157,6 @@ For every fixed $0<\xi<1/2$, uniform polynomial-time codes store at least $(1-2\
 \end{interactivethm}
 Here the laboratories receive and return classical labels but may use arbitrary commuting quantum instruments. Total variation is half the $\ell^1$ distance. The proof of the linear exponent at fixed slack uses Proposition~\ref{prop:compiler}, Lemma~\ref{lem:gridlinear}, and Sections~\ref{sec:incidence}--\ref{sec:classend}. The complexity may depend arbitrarily on the fixed slack. We make no claim of zero error, security under repeated use or a uniform lower bound on the exponent as the gap closes.
 
-\begin{center}
-\small
-\begin{tabular}{@{}llll@{}}
-\toprule
-Storage & Rate limit & Achievable error & Proof of achievability\\
-\midrule
-Two classical shares & $\ge 1/2$ & $2^{-\Omega_\xi(n)}$ & Section~\ref{sec:classend}\\
-Equal quantum pair & $1/2$ & $2^{-\Omega_\xi(n)}$ & Section~\ref{sec:qqend}\\
-$t$ quantum shares & \eqref{eq:capacity} & $2^{-\Omega_\xi(N)}$ & Section~\ref{sec:uniformcost}\\
-Balanced CQ & $3/8$ & $2^{-\Omega_\xi(n)}$ & Section~\ref{tree:10}\\
-Private balanced CQ & $1/4$ & $2^{-\Omega_\xi(n)}$ & Section~\ref{tree:10}\\
-CQ of lengths $(2n,n)$ & $1/3$ & $2^{-\Omega_\xi(n)}$ & Section~\ref{tree:10}\\
-\bottomrule
-\end{tabular}
-\end{center}
 \subsection{Interactive communication}
 Let $t\ge2$ be fixed. All shares are quantum. Their lengths $a_i$ sum to $N$ and $a_i/N\to\alpha_i$, where $\alpha_1\ge\cdots\ge\alpha_t>0$ and $\sum_i\alpha_i=1$. Free lengths mean the supremum over these allocations. Equal lengths allow rounding by one qubit. We count the total communication over all directions and rounds in the worst case. The encoder and decoder have no shared secret. The resource state is independent of the message, the reference and the encoder coins. For budgets $b_c$ classical bits and $b_q$ qubits put
 \begin{equation}\label{eq:comm}
@@ -197,20 +190,50 @@ For each indicated $t$ and each fixed positive slack $\xi$ there is a constant $
 \end{interactivethm}
 
 \begin{interactivethm}[Two equal quantum shares with unrestricted interaction]\label{thm:interact}
-Write $C_2(\kappa)$ for interactive capacity at equal lengths and charged fraction \eqref{eq:comm}. For $0\le\kappa\le1/2$ put
-\begin{gather}
- L_*(\kappa)=\max\{0,1/2-8\kappa,\min(1/9,1/2-7\kappa),
-                    \min(1/12,1/2-5\kappa)\},\label{eq:star}\\
- \max\{L_*(\kappa),(1/2-3\kappa)/8\}
- \le C_2(\kappa)\le \min\{1/2,1-2\kappa\}.\label{eq:curve}
-\end{gather}
-At every fixed positive rate strictly below the lower bound, the error is $2^{-\Omega(N)}$ with exact recovery under arbitrary $\qc$ interaction. The $L_*$ branch is uniform polynomial time. On $1/10\le\kappa<1/6$ uniform polynomial time also suffices below $(1/2-3\kappa)/10$. The stronger denominator $8$ uses existence. In particular the rate is positive throughout $[0,1/6)$.
+Write $C_2(\kappa)$ for the two-share capacity at equal lengths, with the budget convention of \eqref{eq:comm}. For every budget sequence with the indicated limit in the full commuting-operator model $\qc$, we have
+\begin{equation}\label{eq:curve}
+ \frac12-\kappa\ \le\ C_2(\kappa)\ \le\ \min\left\{\frac12,1-2\kappa\right\}
+ \qquad (0\le\kappa\le1/2).
+\end{equation}
+For every $0\le\kappa<1/2$ and every fixed $0<R<1/2-\kappa$, uniform polynomial-time encoding and decoding attain rate at least $R$ with $\Dec\Enc=\iota$ and error at most $2^{-cN}$ in \eqref{eq:goal} for some $c>0$ and all sufficiently large lengths. In particular $C_2(0)=1/2$ and
+\begin{equation}\label{eq:firstzero}
+ \kappa_*=\inf\{\kappa\ge0:C_2(\kappa)=0\}=\tfrac12,\qquad
+ C_2(\kappa)=0\quad\text{for all }\kappa\ge\tfrac12 .
+\end{equation}
 \end{interactivethm}
+Theorem~\ref{thm:intupper} gives the upper bound. Sections~\ref{sec:threshold} and~\ref{sec:prefix} prove achievability, with the final error estimate in Section~\ref{prefix:finish}. The interval in \eqref{eq:curve} has width $\min\{\kappa,1/2-\kappa\}$. At $\kappa=1/6$ the lower bound is $1/3$, and at $\kappa=2/5$ the interval is $[1/10,1/5]$. The upper bound forces a strict decrease below half for $\kappa>1/4$. Whether there is a plateau near zero and whether the lower bound is sharp at any interior point remain open. The restricted equality in Section~\ref{budget:9} concerns a smaller class of channels.
+
+The next result imposes an additional condition on the form of the encoder. Its proof uses a separate construction.
 \begin{corollary}[Common unitary]\label{cor:common}
 For an absolute $\gamma>0$, every fixed $0<R<\gamma(1/2-3\kappa)/8$ is attainable with exponential error in the unrestricted model by a single encoding unitary with tracial gauge, its inverse and partial trace. See Section~\ref{color:6.3}.
 \end{corollary}
-At $\kappa=1/8$ the existential bound gives $1/64$. For $0<\kappa<1/2$ the lower and upper curves have yet to be matched. Even positivity is open on $[1/6,1/2)$. The endpoint $1/2$ has zero capacity. The restricted equality in Section~\ref{budget:9} does not settle this question.
-The zero interval includes equality even with integer rounding. Its left endpoint is a sufficient budget for zero capacity. We do not determine the first such budget or the intervening capacity curve. For fixed $t>2$ Theorem~\ref{thm:vector} attains the zero-communication ceiling. An elementary benchmark comes from subdividing the two-share code of part~1 into $t$ physical shares and grouping the laboratories into two macroscopic halves. This gives rates approaching $1/2$ with free lengths and $\fl{t/2}/t$ with equal lengths under the same linear-budget exponential guarantee (already yielding positive linear communication for $t=3,4$, outperforming part~2 at $t=5,6$, and tying equal lengths at $t=7,8$). The direct many-share construction in Theorem~\ref{thm:intlower}(2) first strictly surpasses this grouped two-share benchmark at $t\ge7$ with free lengths and $t\ge9$ with equal lengths. The rates in Theorem~\ref{thm:intlower} tend to one when the length limit is taken first and the slack then tends to zero as $t$ grows. Theorem~\ref{thm:intupper} precludes a uniform positive communication fraction in that limit.
+
+\paragraph{Main theorems at a glance.}
+The table counts all stored positions in $N$. Only the last two rows allow communication, between two equal quantum shares. The fixed-gap constructions achieve every positive rate strictly below the listed lower bounds or exact capacities in uniform polynomial time, with exact recovery and error $2^{-\Omega(N)}$, in full diamond norm for quantum messages. The classical message guarantee uses total variation.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Storage & Capacity or bounds & Proof\\
+\midrule
+Two classical shares & $\ge 1/2$ & Section~\ref{sec:classend}\\
+Equal quantum pair & $1/2$ & Section~\ref{sec:qqend}\\
+$t\ge2$ quantum shares & $\min\{1-(a+c)/2,2(1-a)\}$ & Theorem~\ref{thm:vector}\\
+Widths only, no $\xi$ & $\to C_t(\alpha)$, negligible error & Corollary~\ref{cor:slow}\\
+Balanced CQ & $3/8$ & Section~\ref{tree:10}\\
+Private balanced CQ & $1/4$ & Section~\ref{tree:10}\\
+CQ of lengths $(2n,n)$ & $1/3$ & Section~\ref{tree:10}\\
+\midrule
+QQ, $0\le\kappa<1/2$ & $1/2-\kappa\le C_2(\kappa)\le\min\{1/2,1-2\kappa\}$ & Theorem~\ref{thm:interact}\\
+QQ, $\kappa\ge1/2$ & $0$ \ (first zero $\kappa_*=1/2$) & Theorem~\ref{thm:intupper}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The widths-only family has a vanishing exponent coefficient as it approaches capacity. For the interactive pair the exact capacity at every $0<\kappa<1/2$ remains open.
+
+\paragraph{More than two laboratories.}
+For fixed $t>2$ Theorem~\ref{thm:vector} attains the zero-communication ceiling. An elementary benchmark comes from subdividing the two-share code of Theorem~\ref{thm:intlower}(1) into $t$ physical shares and grouping the laboratories into two macroscopic halves. This gives rates approaching $1/2$ with free lengths and $\fl{t/2}/t$ with equal lengths under the same linear-budget exponential guarantee (already yielding positive linear communication for $t=3,4$, outperforming Theorem~\ref{thm:intlower}(2) at $t=5,6$, and tying equal lengths at $t=7,8$). The direct many-share construction in Theorem~\ref{thm:intlower}(2) first strictly surpasses this grouped two-share benchmark at $t\ge7$ with free lengths and $t\ge9$ with equal lengths. The rates in Theorem~\ref{thm:intlower} tend to one when the length limit is taken first and the slack then tends to zero as $t$ grows. Theorem~\ref{thm:intupper} precludes a uniform positive communication fraction in that limit.
 
 \subsection{Where the bounds come from}
 For CQ, a fixed classical output of positive probability lets the other party transmit any $k$ qubits through the decoder. This forces privacy of every compression of the quantum marginal to $k$ qubits. The $n-k$ discarded qubits can still contribute $2(n-k)$ bits of mutual information. The corresponding entropy inequality is $4k\le3n+o(n)$. The CQ construction extracts a logical matrix algebra up to this threshold. A short random Clifford circuit lets the argument work for arbitrary reference states.
@@ -224,10 +247,15 @@ The uses of this secret have different bottlenecks. For classical data, a simula
 
 For many shares we put the two sources in separate laboratories and use a code with one check per Pauli component on the other $t-2$ shares. Replacing a long random walk by independent short random pads improves the rate. The key point is that each data share has a tracial marginal for every input, even in the presence of a reference. On the converse side, applying a single information bound to two disjoint sets in separate experiments counts both large shares. A second entropy comparison needs only one common output decision.
 
-\subsection{Prior work and scope}
-Boddu, Goyal, Jain and Ribeiro~\cite[Definition 1 and Theorems 1--2]{BGJR} obtain a two-split average-case quantum rate approaching $1/11$ and a worst-case payload $\fl{N^c}$ for some fixed $c\in(0,1)$ at total length $N$. The distinction between testing a maximally entangled input and all inputs is central here. The ordinary channel-state conversion can cost the message dimension. Batra, Boddu and Jain~\cite[Theorems 1--4]{BBJ} give a two-split randomness encoder at rate $1/2$, a three-split quantum code at $1/11$ and a two-split result for uniform classical messages at $1/5$. A randomness encoder need not preserve a prescribed quantum payload. Bergamaschi and Boddu~\cite{BB} treat split-state detection, including bounded prior entanglement and implications to privacy. Equation~\eqref{eq:goal} allows an attack-dependent replacement. For classical messages under entangled tampering see Aggarwal, Boddu and Jain~\cite{ABJ} and the rate approaching $1/5$ for worst-case classical messages in Boddu~\cite[Theorems 1 and 12]{Boddu}.
+\paragraph{Why compare the interaction before reading the label?}
+A direct sum over public transcripts can cost a factor $2^b$. For the interactive pair we compare each complete cut of the protocol tree with the same experiment on independent tracial inputs. At each step the sender's alignment changes first. The resulting error accumulates over the depth. Its main dimension constraint is $2m+b<2w$, where $m$ is the number of qubits still held idle per side and $w$ is the width of the local Clifford. This leaves room for a payload of any fixed rate below $1/2-\kappa$.
 
-For two classical states the half-rate benchmark goes back to Cheraghchi and Guruswami~\cite[Theorems 3.1 and 5.3]{CG}. Chattopadhyay and Li~\cite[Theorems 4 and 5.1]{CL} allow arbitrary rounds with a linear bit bound on each deterministic party. Their proof uses rectangles indexed by transcripts. Blackthorn~\cite[Theorem 17.1 and Corollary 17.4]{Blackthorn} obtains exponential error at fixed slack for separate classical functions. In the communicating model there, two $n$-bit states have a budget $\ell$ \emph{each way}, and the observation includes the transcript and a marker for an unchanged pair. With one report and $\ell/n\to\alpha<1$ the limiting rate is $(1-\alpha)/2$. Our budget is global, and the test sees the decoded register and reference. Even at zero communication, arbitrary commuting instruments need not reduce to mixtures of separate functions.
+The decoder must then recover a choice among exponentially many Cliffords. We use conjugate Cliffords on the two sides, so that all candidate tests are diagonal in a common Bell basis. Polynomial equations bound the list of matches on every basis vector. A reversible flag handles even an exact tie. Only after the comparison do we expand the decoder's test and control its interference terms by the inner code. Sections~\ref{sec:threshold} and~\ref{sec:prefix} carry out these steps.
+
+\subsection{Prior work and scope}
+Boddu, Goyal, Jain and Ribeiro~\cite[Definition 1 and Theorems 1--2]{BGJR} obtain a two-split average-case quantum rate approaching $1/11$ and a worst-case payload $\fl{N^c}$ for some fixed $c\in(0,1)$ at total length $N$. The distinction between testing a maximally entangled input and all inputs is central here. The ordinary channel-state conversion can cost the message dimension. Batra, Boddu and Jain~\cite[Theorems 1--4]{BBJ} give a two-split randomness encoder at rate $1/2$, a three-split quantum code at $1/11$ and a two-split result for uniform classical messages at $1/5$. A randomness encoder need not preserve a prescribed quantum payload. Bergamaschi and Boddu~\cite{BB} treat split-state quantum tamper detection (including bounded prior entanglement and separable upper bounds in the preprint version) and non-malleability in the expanded version. Equation~\eqref{eq:goal} allows an attack-dependent replacement. For classical messages under entangled tampering see Aggarwal, Boddu and Jain~\cite{ABJ} and the rate approaching $1/5$ for worst-case classical messages in Boddu~\cite[Theorems 1 and 12]{Boddu}.
+
+Non-malleable codes were introduced by Dziembowski, Pietrzak and Wichs~\cite{DPW}. For two classical split states, the half-rate capacity goes back to Cheraghchi and Guruswami~\cite[Theorems 3.1 and 5.3]{CG}, and explicit classical constructions achieving constant rate with exponential error were developed by Aggarwal and Obremski~\cite{AO19}, Aggarwal et al.~\cite{ADKO22}, and Li~\cite{Li23}. The distinction in Theorem~\ref{thm:classical} is approaching rate $1/2$ with pure exponential error against arbitrary commuting quantum instruments. Chattopadhyay and Li~\cite[Theorems 4 and 5.1]{CL} allow arbitrary rounds with a linear bit bound on each deterministic party. Their proof uses rectangles indexed by transcripts. Blackthorn~\cite[Theorem 17.1 and Corollary 17.4]{Blackthorn} obtains exponential error at fixed slack for separate classical functions. In the communicating model there, two $n$-bit states have a budget $\ell$ \emph{each way}, and the observation includes the transcript and a marker for an unchanged pair. With one report and $\ell/n\to\alpha<1$ the limiting rate is $(1-\alpha)/2$. Our budget is global, and the test sees the decoded register and reference. Even at zero communication, arbitrary commuting instruments need not reduce to mixtures of separate functions.
 
 Peng and Wu~\cite[Theorems 1--2]{PW1} give a near-half-rate family under spatial entanglement. Their fixed-slack linear exponent assumes a Schmidt-number bound. The six addresses and priority weights, and in particular the ordered product bound in Part~II, equation~(B1) of~\cite{PW1}, are precursors of Section~\ref{sec:pencil}. We use the same rank deficit for ordered products. Controlling both orders across a cut and resolving the paired action are what remove the dimension cost here. The commuting classical construction of~\cite[Theorem 1]{PW2} achieves the rate with stretched-exponential error. Theorem~\ref{thm:inner} yields the linear exponent without a Schmidt-number restriction. Ordered products and inverse series occur in the one-bit unclonable encryption proof of Ananth, Ragavan and Sahai~\cite[Theorem 4.1]{ARS}. The dual norms and Neumann series in Peng and Wu~\cite[Sections 4--7]{PW3} concern a related two-receiver game. Here the spectral gap comes from a paired action on two color coordinates, and we prove the trace bound directly for ordered histories.
 
@@ -237,8 +265,8 @@ For quantum storage, Bergamaschi~\cite{Berg} uses Pauli manipulation detection t
 
 The channel model is the commuting stochastic operator matrix model of Todorov and Turowska~\cite[Definition 4.2 and Theorem 6.3]{TT}, up to the order of the wires. For the reduction to tracial form we use the periodic method of Haagerup, Junge and Xu~\cite[Theorem 2.1]{HJX}. Lin~\cite[Theorem 3.2]{Lin} treats finite question and answer correlations. Here we keep all off-diagonal coefficients and the matrix normalization together. For limited-independence polynomial evaluation and noncommuting centered-moment bounds in quantum-proof extraction, see Cheng and Wu~\cite[Theorem 6.4]{CW}. Where numbering differs between journal and open preprint versions, theorem locators above refer to the linked preprint editions.
 
-\paragraph{Organization and relation to the earlier version.}
-The basic channel comparison, fixed-decoder argument, classical construction and equal quantum pair follow the earlier version~\cite{PWbase}. We include their proofs in Sections~\ref{sec:converse}--\ref{sec:completion}. The short-seed CQ construction in Sections~\ref{sec:sharp}--\ref{sec:rotate} establishes the comparison inequalities first. Section~\ref{tree:10} gives the linear parameter choices and the new report argument needed for exponential error. Sections~\ref{sec:sampling}--\ref{sec:uniformcost} establish the full allocation theorem. Sections~\ref{sec:compression}--\ref{sec:color} prove the additional channel estimates and interactive results. Section~\ref{sec:scope} describes what the companion program checks.
+\paragraph{Organization and relation to earlier versions.}
+The basic channel comparison, fixed-decoder argument, classical construction and equal quantum pair follow version 3.0.0~\cite{PWbase}, and the full zero-communication allocation theorem together with the interactive rate bound up to $\kappa<1/6$ appeared in version 3.1.0~\cite{PWv31}. The principal new contribution of the present version is in Sections~\ref{sec:threshold}--\ref{sec:prefix}, which establish Theorem~\ref{thm:interact} across the entire unrestricted interactive regime $0\le\kappa<1/2$ in uniform polynomial time with exact recovery and pure exponential error, locking the sharp first zero $\kappa_*=1/2$. We include the complete proofs in Sections~\ref{sec:converse}--\ref{sec:completion} so the manuscript is self-contained. The short-seed CQ construction in Sections~\ref{sec:sharp}--\ref{sec:rotate} establishes the comparison inequalities first. Section~\ref{tree:10} gives the linear parameter choices and the new report argument needed for exponential error. Sections~\ref{sec:sampling}--\ref{sec:uniformcost} establish the full allocation theorem. Sections~\ref{sec:compression}--\ref{sec:color} give additional channel estimates, constructions with separate or distributed labels, and the common-unitary results. For the unrestricted interactive lower bound one can go from the inner code in Sections~\ref{sec:qqend} and~\ref{bell:2} directly to Sections~\ref{sec:threshold} and~\ref{sec:prefix}. Section~\ref{sec:scope} describes the finite checks, and Section~\ref{sec:conclusion} summarizes the capacity results.
 \section{Converse bounds}\label{sec:converse}
 Put $N=a+b$ for the sum of the log dimensions of the two shares $A,B$. In this section $F$ purifies the maximally mixed input. Until Section~\ref{sec:cuts}, $b$ denotes the second share length and $t$ a compression length. Write $i_A=I(F:A)$ and $i_B=I(F:B)$ after encoding. Data processing in both directions gives $I(F:AB)=2k$, so $k\le N$. By the chain rule,
 \begin{equation}\label{eq:entropy}
@@ -369,7 +397,7 @@ For completeness, if $\varepsilon=0$ and $k\ge1$, a leaking marginal allows a bi
 Return to $t$ for the number of laboratories and put $q=q_{\rm comm}$. A prescribed collection of $q$ qubit transmissions can be implemented by direct sends and teleportation of the rest, since two classical bits and a fresh Bell pair suffice per teleported qubit. This is a resource count for chosen transmissions. Arbitrary sequential classical messages need not combine into pairs.
 
 \paragraph{Two disjoint cuts.}
-Enlarge a laboratory by $x$ qubits drawn from other laboratories. It can collect their inputs and return the corresponding outputs when $2x\le q$, with the passive complement supplied by the finite prior. For disjoint sets $A,B$ each admitting \eqref{eq:onecut}, let $R$ be their remaining complement. By the chain rule,
+Enlarge a laboratory by $x$ qubits drawn from other laboratories. It can collect their inputs and return the corresponding outputs when $2x\le q$, with the passive complement prepared in the finite prior. For disjoint sets $A,B$ each admitting \eqref{eq:onecut}, let $R$ be their remaining complement. By the chain rule,
 \[
  h(\bar A)-h(B)=I(F:R\mid B)/2\le |R|,\qquad
  h(\bar B)-h(A)\le |R| .
@@ -402,8 +430,6 @@ On a subsequence of positive rate the right side tends to zero. Dilate $\Enc$ is
 \]
 The entropy of the encoder randomness cancels. At equality the reserve and rounding leave only $o(N)$ missing qubits. A zero payload is always possible, proving the exact zero interval in Theorem~\ref{thm:intupper}. For $\kappa=0$ the last allocation-independent term is at least one and \eqref{eq:twocut} suffices. Section~\ref{sec:completion} proves the remaining equality by achievability.
 
-\part{Common tools for the lower bounds}
-
 \subsection{The smaller complement without a return bit}\label{sec:shortcut}
 We complete the converse of Theorem~\ref{thm:vector}. The two-disjoint-cut proof above uses no communication when each enlarged cut is just one laboratory. It gives $2R\le 2-a-c$ for $R=\lim k/N$ on any convergent subsequence. For the second bound, write $A$ for the largest site, $Z$ for its complement and $F$ for the reference purifying the tracial message. If $R\le1-a$ there is nothing to prove. Otherwise $I(F:Z)\le2\log\dim Z$ leaves a positive linear port
 \[
@@ -418,6 +444,8 @@ The complementary output $G$ of an encoding isometry is constant by exact recove
  k+g=S(AZ)\le S(A)+\log\dim Z\le 2\log\dim Z+g+o(N).
 \]
 This proves the second bound. The proof applies to arbitrary limiting proportions, including zero coordinates. Individual reference privacy of $A$ would instead give $R\le1-a$ directly from \eqref{eq:entropy}.
+
+\part{Common tools for the lower bounds}
 
 \section{Reduction of the whole channel}\label{sec:reduction}
 
@@ -475,7 +503,33 @@ Let $\varphi,\psi$ be positive vector functionals implemented by $v,w$ in a comm
  \Re\langle v,Cw\rangle\ge
  \tfrac12(\varphi(1)+\psi(1)-\|\varphi-\psi\|).
 \end{equation}
-For $0<\epsilon<1$ put $\alpha=\varphi+\epsilon\psi$, $\beta=\psi+\epsilon\varphi$. Minimize $\alpha(H)+\beta(H^{-1})$ over positive bounded invertible $H\in\mathcal A$. Clipping the spectrum to $[\sqrt\epsilon,1/\sqrt\epsilon]$ can only decrease the value by $\epsilon\alpha\le\beta\le\alpha/\epsilon$ and scalar calculus on the two tails. A minimum exists by weak compactness and lower semicontinuity of the inverse term, since $\langle u,H^{-1}u\rangle$ is the supremum over $x$ of $2\Re\langle u,x\rangle-\langle x,Hx\rangle$. Differentiation in the open positive cone gives $\alpha(X)=\beta(H^{-1}XH^{-1})$. In the doubled representation write $v'=(v,\sqrt\epsilon w)$ and $w'=(w,\sqrt\epsilon v)$. The cyclic subspaces generated by $H^{-1}w'$ and $v'$ are isometrically intertwined by the map sending one generator to the other, since their positive functionals agree. Extend by zero on the orthogonal complement. This commutant contraction maps $w'$ to $Hv'$, giving overlap equal to half the minimum. For $P=\one_{[1,\infty)}(H)$ the minimum is at least $\alpha(P)+\beta(1-P)$, which is at least $(\alpha(1)+\beta(1)-\|\alpha-\beta\|)/2$ by testing $2P-I$. Compress to the first summand and take an ultraweak cluster point as $\epsilon\downarrow0$. This proves \eqref{eq:alignall}. For a direct sum of labelled tests include the central label projections in the tested algebra. The contraction is then block diagonal.
+Here is a proof that keeps the factor of two explicit. Set
+$z_0=\varphi(1)+\psi(1)-\|\varphi-\psi\|\ge0$. On the real subspace
+of self-adjoint blocks with $H,K\in\mathcal A_{\rm sa}$ and $s\in\mathbb R$, define
+\[
+ f\begin{pmatrix} H & sI \\ sI & K \end{pmatrix}
+     =\varphi(H)+\psi(K)+s z_0 .
+\]
+This functional is positive. For a positive block with $s\ge0$ this follows from the diagonal terms. For $s<0$ rescale to $s=-1$ and add $\delta I$ to both diagonal entries. Writing $H,K$ for the perturbed entries, the Schur complement gives $K\ge H^{-1}$. For a finite spectral resolution $H=\sum_j h_j E_j$ with $h_j>0$,
+\[
+\begin{aligned}
+ \varphi(H)+\psi(H^{-1})
+ &\ge 2\sum_j\sqrt{\varphi(E_j)\psi(E_j)}\\
+ &\ge\varphi(1)+\psi(1)-\sum_j|(\varphi-\psi)(E_j)|\ \ge\ z_0 .
+\end{aligned}
+\]
+For the last step test the difference on the signed sum of the projections. Uniform spectral approximation on a compact interval away from zero and then $\delta\downarrow0$ prove positivity in general.
+
+The subspace contains the unit. A real norm-preserving Hahn--Banach extension to $M_2(\mathcal A)_{\rm sa}$ is positive because its norm equals its value at the unit. Complexify it to $\widetilde f$. By Cauchy--Schwarz,
+\[
+ |\widetilde f(e_{12}\otimes S^*T)|\le \|Sv\|\,\|Tw\|
+       \qquad(S,T\in\mathcal A).
+\]
+This form defines a contraction $C$ from $\overline{\mathcal A w}$ to $\overline{\mathcal A v}$ by $\langle Sv,CTw\rangle=\widetilde f(e_{12}\otimes S^*T)$. Moving a factor from $T$ to $S$ as its adjoint proves intertwining. Both subspaces reduce $\mathcal A$, so extending by zero gives $C\in\mathcal A'$. Evaluation on the block with both off-diagonal entries $I$ and zero diagonal gives $2\Re\langle v,Cw\rangle=z_0$, proving \eqref{eq:alignall}. In particular the column $L=(C,(I-C^*C)^{1/2})^{\mathsf T}$ is an isometry and
+\begin{equation}\label{eq:alignisometry}
+ \|(v,0)-Lw\|^2\le\|\varphi-\psi\|.
+\end{equation}
+For a direct sum of labelled tests include the central label projections in the tested algebra. The contraction is then block diagonal.
 
 For completeness, if for each message density a commutant contraction gives a specified lower bound on the real overlap, affine in the density, one contraction works for all densities whenever the tested expression is the expectation of a Hermitian matrix affine and ultraweakly continuous in the contraction. Indeed the possible Hermitian matrices form a compact convex set in finite dimension. If it missed the translate of the positive cone above the required scalar bound, strict separation would give a nonzero positive separating matrix. Normalizing it to trace one would contradict the hypothesis for that density. This is the minimax step used below.
 
@@ -539,7 +593,7 @@ $\|L_bR_a X\|_2^2=\tau(a^*X^*b^*bXa)$. Alice takes her matrix root in the opposi
 \end{proof}
 
 \paragraph{Successful suboperations and limits.}
-Complete each contraction by a local failure row $(I-V^*V)^{1/2}$ with its own flag, environmental summand and a dummy return. Apply Proposition~\ref{prop:reduction} to the two complete instruments, keeping the flags as output coordinates. Restricting both flags to success contracts the full norm, also after amplification. At fixed sizes this gives the same approximation for the unnormalized success map. For a retained laboratory fix a test of norm at most one for each possible supplied label. Include its two effects after rescaling to $[0,I]$. Pulling them through the local operation gives positive blocks $D_{y,j,\pm}$ with sum over signs equal to the same returned-label block $C_y$ for every test setting $j$. If the test receives an idle wire, the sum is $C_y\otimes I_{\rm idle}$. The approximations above preserve these finite positive blocks and all common sums simultaneously. They still describe an instrument followed by a test. Indeed on the range of $(C_y\otimes I)^{1/2}$ the form of $D_{y,j,+}$ divided on both sides by this square root is an effect, by domination. Extend by zero on the kernel, or use bounded regularized inverses and a weak limit. This realizes every setting on one dilation. Compress the sending party's whole block including its finite idle output in the same argument. Take the supremum over tests only after the uniform bound. This use of the reduction groups the relevant spectators with one of the two parties. No simultaneous tracial model for all $t$ parties is needed.
+Complete each contraction by a local failure row $(I-V^*V)^{1/2}$ with its own flag, environmental summand and a dummy return. Apply Proposition~\ref{prop:reduction} to the two complete instruments, keeping the flags as output coordinates. Restricting both flags to success contracts the full norm, also after amplification. At fixed sizes this gives the same approximation for the unnormalized success map. For a retained laboratory fix a test of norm at most one for each possible incoming label. Include its two effects after rescaling to $[0,I]$. Pulling them through the local operation gives positive blocks $D_{y,j,\pm}$ with sum over signs equal to the same returned-label block $C_y$ for every test setting $j$. If the test receives an idle wire, the sum is $C_y\otimes I_{\rm idle}$. The approximations above preserve these finite positive blocks and all common sums simultaneously. They still describe an instrument followed by a test. Indeed on the range of $(C_y\otimes I)^{1/2}$ the form of $D_{y,j,+}$ divided on both sides by this square root is an effect, by domination. Extend by zero on the kernel, or use bounded regularized inverses and a weak limit. This realizes every setting on one dilation. Compress the sending party's whole block including its finite idle output in the same argument. Take the supremum over tests only after the uniform bound. This use of the reduction groups the relevant spectators with one of the two parties. No simultaneous tracial model for all $t$ parties is needed.
 
 \subsection{Positive comparisons over a communication tree}\label{sec:lift}
 Write $\mathcal A$ for the accepted decoded map, with codomain $M$. We will apply the following lemma to each of the quantum constructions.
@@ -765,7 +819,7 @@ Each Pauli passes or fails identically at fixed matrices. For passing Paulis the
 \end{proof}
 
 \subsection{Order of conditioning at separation}\label{sec:orders}
-The following conventions also apply to the longer keys constructed later. In each row the instrument is fixed before any unknown field is supplied. The tests may depend on public constants and their own independent coins.
+The following conventions also apply to the longer keys constructed later. In each row the instrument is fixed before any unknown field arrives. The tests may depend on public constants and their own independent coins.
 \begin{center}
 \small
 \renewcommand{\arraystretch}{1.18}
@@ -2099,7 +2153,7 @@ most $2^{8p+4}2^{-32p}=2^{4-24p}$. We count collisions in the complete instrumen
    and discard its answer. Now impose the transcript. With the
    received strings fixed, the Alice predicate selects positive
    subblocks and the Bob predicate is a filter there. The
-   normalized guessing probability is at most $2^{-M+32p}$. Indeed for an instrument branch $\mathcal B_{tu}$, a Bob filter $Q$ and a guessing POVM $M_y$ at fixed supplied answer, the effects $\mathcal B_{tu}^*(Q^*M_yQ)$ sum to at most $\mathcal B_{tu}^*(I)$. Assign any missing effect to one guess. The additional Alice filter only decreases the nonnegative success sum. Division by the record mass is the sole normalization.
+   normalized guessing probability is at most $2^{-M+32p}$. Indeed for an instrument branch $\mathcal B_{tu}$, a Bob filter $Q$ and a guessing POVM $M_y$ for a fixed answer, the effects $\mathcal B_{tu}^*(Q^*M_yQ)$ sum to at most $\mathcal B_{tu}^*(I)$. Assign any missing effect to one guess. The additional Alice filter only decreases the nonnegative success sum. Division by the record mass is the sole normalization.
 \item For the actual computation Bob sends both $s$-bit prefixes
    before the copies of $t,u$. For the initial $Z$ estimate perform
    Alice's instrument and send her consistency flag to unprocessed
@@ -3695,7 +3749,7 @@ Absorb $D_1^*$ into the left vector for the product version. Apply Cauchy--Schwa
 Here are two uses of \eqref{eq:tree:3}. At any guessed value of $L$, the main data, reference and other fixed systems can be part of the initial vector.
 
 \par\noindent\textbullet\enspace In a scalar product test on returns, pull each local factor back to the corresponding input. The $R_i$ turn these into the operators of \eqref{eq:tree:3}.
-\par\noindent\textbullet\enspace In a pairing of two amplitudes, suppose that on each arm all but at most one site first prepare their returns and a memory, independently of the physical inputs, and subsequently apply a map to the input and memory leaving the returns untouched. The subsequent map may act on the lab. A joint contraction $H$ on all returns and the reference is allowed. Put all preparations into the two fixed vectors. On sites factored on both arms the remaining maps give local products $R_i^*U_{i,b}^*U_{i,k}R_i$. They pass through $H$. If the same site is ordinary on both arms, absorb that whole site and $H$ into the left vector. If the ket is ordinary at $A$ and the bra at $B\ne A$, move the bra memory map at $A$ to the ket and the ket memory map at $B$ to the bra. The two local factors now have the form $R_A^*U_{A,b}^*V_{A,k}R_A$ and $R_B^*U_{B,k}^*V_{B,b}R_B$, acting on the ket and bra respectively, with the fixed return wires reindexed. The first sends the ket environment at $A$ back to the bra memory and physical input, leaving the ordinary return available. The other does the reverse at $B$. The joint $H$ pairs the return wires only. Absorb $H$ and the $B$ factor into the left vector. The $A$ factor commutes with the remaining common-site factors and acts on the right vector. This is \eqref{eq:tree:3} with $B$ first. Equivalently this is the movement of adjoints in Section~\ref{sec:rect} \eqref{eq:cross}, retaining the entire physical input in the fixed vectors. A fully factored arm can designate any one site ordinary.
+\par\noindent\textbullet\enspace In a pairing of two amplitudes, suppose that on each arm all but at most one site first prepare their returns and a memory, independently of the physical inputs, and subsequently apply a map to the input and memory leaving the returns untouched. The subsequent map may act on the lab. A joint contraction $H$ on all returns and the reference is allowed. Put all preparations into the two fixed vectors. On sites factored on both arms the remaining maps give local products $R_i^*U_{i,b}^*U_{i,k}R_i$. They pass through $H$. If the same site is ordinary on both arms, absorb that whole site and $H$ into the left vector. If the ket is ordinary at $A$ and the bra at $B\ne A$, move the bra memory map at $A$ to the ket and the ket memory map at $B$ to the bra. The two local factors now have the form $R_A^*U_{A,b}^*V_{A,k}R_A$ and $R_B^*U_{B,k}^*V_{B,b}R_B$, acting on the ket and bra respectively, with the fixed return wires reindexed. The first sends the ket environment at $A$ back to the bra memory and physical input, leaving the ordinary return available. The other does the reverse at $B$. The joint $H$ pairs the return wires only. Absorb $H$ and the $B$ factor into the left vector. The $A$ factor commutes with the remaining common-site factors and acts on the right vector. This is \eqref{eq:tree:3} with $B$ first. Equivalently this is the movement of adjoints in Section~\ref{sec:crossed} \eqref{eq:cross}, retaining the entire physical input in the fixed vectors. A fully factored arm can designate any one site ordinary.
 
 The $R_i$ here can include local gates independent of $s$ at fixed guessed word. All bounds multiply by the product of the local norm bounds on both arms. Expand $\mathbf1_{L(s)=l}-2^{-q}$ by characters and sum over $l$. In either application the error in drawing a fresh uniform $l$ independently of the still present auxiliary input is at most
 \begin{equation}\label{eq:tree:4}
@@ -3754,7 +3808,7 @@ With fixed headers and index, the local auxiliary state is tracial even at fixed
 
 \subsection{Two successive decompositions and their costs}\label{tree:5}
 
-Fix good $I$, original words and a dilation of the local operations. At each lab let $V$ be the contraction from the entire physical quantum input of dimension $D$ and the lab, returning auxiliary wires of dimension $A=2^{w+2m}$, main wires of dimension $B_i$ and environment. Keep returned source words and the returned index as coordinates of the environment, with no projections onto their values yet. Fixed padding can be supplied locally. The estimates below hold for any input and output dimensions.
+Fix good $I$, original words and a dilation of the local operations. At each lab let $V$ be the contraction from the entire physical quantum input of dimension $D$ and the lab, returning auxiliary wires of dimension $A=2^{w+2m}$, main wires of dimension $B_i$ and environment. Keep returned source words and the returned index as coordinates of the environment, with no projections onto their values yet. Each laboratory can prepare its fixed padding locally. The estimates below hold for any input and output dimensions.
 
 Feed half a normalized Bell pair on the input, retaining its copy, to get a column $W$ from the lab. Writing $M_a=\operatorname{Tr}_{\rm aux}WW^*$, put
 \[
@@ -4132,7 +4186,7 @@ In this section $t\ge3$ and $a>c$. Put $b=1-a$ and sort the integer lengths $n_i
 
 \subsection{Allocation and the reason for the split}\label{allocation:2}
 
-Consider $(a,c,\alpha_3)=(.45,.30,.25)$. The goal is $.625$, while the largest input has only $.45$ of the storage. Testing it against every map to $.625$ qubits would include retaining its entire reference correlation. Instead, keep $.25$ logical qubits per stored qubit on the smaller side of the cut. Only $.375$ output qubits per stored qubit must then be supplied through the joint part of the decoder. The smaller-side output can be entangled with this joint output. That is why a dimension count for a tensor product of independent codes would be insufficient.
+Consider $(a,c,\alpha_3)=(.45,.30,.25)$. The goal is $.625$, while the largest input has only $.45$ of the storage. Testing it against every map to $.625$ qubits would include retaining its entire reference correlation. Instead, keep $.25$ logical qubits per stored qubit on the smaller side of the cut. Only $.375$ output qubits per stored qubit must then pass through the joint part of the decoder. The smaller-side output can be entangled with this joint output. That is why a dimension count for a tensor product of independent codes would be insufficient.
 
 Write $A$ for the largest lab and $S$ for the other labs together. In addition to the service wires of Section~\ref{tree:4.3}, let the bare data widths be $w_i$. Set
 \[
@@ -4228,7 +4282,7 @@ The inverse subtree, with its tag wires retained, is diagonal in a fixed tag bas
 \end{equation}
 The $A$ column has the usual bound with $x$ in place of $y$. The two bounds imply \eqref{eq:tree:6} once the extra lengths are small compared with $R$. All the operations inside $S$ are used only for a two-coalition estimate. They need not preserve a partial trace cap at an individual leaf.
 
-\subsection{Compression with an independently supplied marginal}\label{allocation:4}
+\subsection{Compression with an independently prepared marginal}\label{allocation:4}
 
 The full output size $k$ in Section~\ref{tree:11.1} must be replaced by $j$, even if the two output factors are entangled. We give the argument for subchannels, since conditioning a laboratory strategy on success and then normalizing it need not preserve a marginal constraint.
 
@@ -4283,7 +4337,7 @@ To see this, append a discarded $L$ to the unrotated Bell test on $J$. Its copy 
 
 After the comparison of the other bare rows with independent tracial inputs in Section~\ref{allocation:6}, fix a returned change rectangle, the original headers, the public rotation index and frame, and all independent prior systems. Keep the returned index $I'$ as a wire. We explain the subchannel property also for interference terms.
 
-First consider one product of local amplitude columns, scaled separately to contractions. An arbitrary input is supplied at $A$, and all other initial wires, including auxiliary wires and transformed incoming tags, are independent of it. The returned short key is fixed by the rectangle. At fixed short key the \emph{accepted} measurement of the auxiliary word can be performed on $S$ alone followed by the global membership test. More explicitly, on the complement of $A$ the erasure factorization of Section~\ref{tree:3.1} identifies an isometry $B_A$ with a copy factor and the whole auxiliary logical space. After local purity inverses and undoing the pad, use $B_A^*$, copy the desired computational function of the logical word, and require the Bell bra between the copy and $A$ later. This gives the exact accepted instrument, including the record being traced. A coisometry can be completed arbitrarily on failure. The Bell bra involves only the auxiliary factors. Its order can be interchanged with controlled operations on the other wires. No conditional preparation at $A$ is used to read the word on $S$.
+First consider one product of local amplitude columns, scaled separately to contractions. $A$ receives an arbitrary input, and all other initial wires, including auxiliary wires and transformed incoming tags, are independent of it. The returned short key is fixed by the rectangle. At fixed short key the \emph{accepted} measurement of the auxiliary word can be performed on $S$ alone followed by the global membership test. More explicitly, on the complement of $A$ the erasure factorization of Section~\ref{tree:3.1} identifies an isometry $B_A$ with a copy factor and the whole auxiliary logical space. After local purity inverses and undoing the pad, use $B_A^*$, copy the desired computational function of the logical word, and require the Bell bra between the copy and $A$ later. This gives the exact accepted instrument, including the record being traced. A coisometry can be completed arbitrarily on failure. The Bell bra involves only the auxiliary factors. Its order can be interchanged with controlled operations on the other wires. No conditional preparation at $A$ is used to read the word on $S$.
 
 Consequently the decoder can form its entire $L$ return by operations on $S$ before using any $A$ return. This includes the hash adjustment at lab 2, the subtree inverses, undoing $U_r$ and the Fourier check. Everything after this point up to the last public inverse acts off $L$. Store $I'$ in a separate classical wire and stop just before the final rotation. Its controlled inverse and discarding the index are fixed postprocessing contractions. The $V$ of \eqref{eq:allocation:8} consists of the $j$ decoded qubits and this $e$-bit index. Take $W$ to be the returned $L$.
 
@@ -4327,7 +4381,7 @@ Each remaining amplitude has at most one ordinary row. Use \eqref{eq:tree:4} on 
                        \widetilde W\rho\widetilde W^*]\le2\theta^2.
 \]
 Here $\theta=\lceil2N/\mu\rceil2^{-\mu}$, $|\zeta_b|\le\theta$, and $\rho$ is the actual message marginal. The adjoint estimate holds by conjugation. In the one-band conversion of \eqref{eq:tree:23} the bra band of rank $s'$ gives squared grouping bound $4\theta^2/(s'2^{x+w_i})$, while the two squared lists cost $2^x$ and $2^{w_i}s'$ before local norms. There are at most $8N$ bands, with tail at most $2^{(k-8N)/2}$ in vector norm. This proves the substitution with the full reference. Restore the cut and omitted seeds.
-\par\noindent\textbullet\enspace When only $A$ remains, the postprocessing can include its independent input pad. By Section~\ref{allocation:4.2}, polarize the scaled columns and apply \eqref{eq:allocation:12}, followed by the public inverse. In particular the independently supplied output factor need not be product with the joint output. The map just used is independent of the input embedding seed even when the actual \emph{returned} auxiliary word controls a new embedding. The original auxiliary input is still present but has become independent of the fresh fields by \eqref{eq:tree:4}.
+\par\noindent\textbullet\enspace When only $A$ remains, the postprocessing can include its independent input pad. By Section~\ref{allocation:4.2}, polarize the scaled columns and apply \eqref{eq:allocation:12}, followed by the public inverse. In particular the independently prepared output factor need not be product with the joint output. The map just used is independent of the input embedding seed even when the actual \emph{returned} auxiliary word controls a new embedding. The original auxiliary input is still present but has become independent of the fresh fields by \eqref{eq:tree:4}.
 
 For every cut or seed omission keep the full index instrument at both endpoints. Resolve $I'$ only inside the pad estimate when a controlled decoder must pass a memory map. Only the bias and band tail then cost $2^e$. Before restoring omitted seeds and cuts, and before \eqref{eq:allocation:12}, sum the index back into its orthogonal wire. The inclusion of $e$ in \eqref{eq:allocation:10} allows this order. There is no factor $2^e$ on the rotation or secret sampling errors.
 
@@ -5013,7 +5067,7 @@ For some single $U$ the following estimates hold with $\varepsilon_*=2^{-\Omega(
        \|\operatorname{Tr}_A[(L\otimes I)Z]\|_{\rm F}
           \le \varepsilon_*\sqrt{\min(s_1,s_2)/D}.
 \end{equation}
-Consequently product contractions on $A$ and $B$ with the reference on the \emph{$B$ side}, even with arbitrary commuting prior correlations, have exponentially small pairing with the difference on every joint input. In particular the full $B$-marginal is reference-private. This is a one-direction version of \eqref{eq:rect}--\eqref{eq:prod} in Section~\ref{sec:rect}.
+Consequently product contractions on $A$ and $B$ with the reference on the \emph{$B$ side}, even with arbitrary commuting prior correlations, have exponentially small pairing with the difference on every joint input. In particular the full $B$-marginal is reference-private. This is a one-direction version of \eqref{eq:prod} and \eqref{eq:rect} in Section~\ref{sec:rect}.
 
 These two properties have sharp simultaneous threshold $\min\{1/2,2b\}$ for $b\le1/2$ in the auxiliary task. Indeed retaining $\min(n_1,k)$ coordinates at port $A$ and restoring the rest gives $k+\min(n_1,k)\le N+o(N)$ by Bell information. Ordinary privacy of $A$ also gives $k\le 2n_2+o(N)$ by classical basis information. The estimates do not assert non-malleability.
 
@@ -5093,12 +5147,12 @@ The map in \eqref{eq:port:25} models the successful part of a local measurement 
 
 Take two equal, small linear source lengths $h_s$, use the short two-sided ending \eqref{eq:qkey} in Section~\ref{sec:qkey} with key length $\ell=H_*+14m_p$, where $H_*$ counts the four row masks and $m_p$ is the purity width. There is no public index or index hash. Use the exact four coherent rows, Bell tag transformation and local purities of Section~\ref{sec:qq}. Their input is the data unitary of Section~\ref{port:10} with the mixed gauge. Use a common ambient bound $N$ for both lengths, pad the right word in the projection list and pad the left chunks in \eqref{eq:bilin}. The ordered frames $C,C'$ are precisely the Clifford actions at fixed Fourier tag coordinates. Take $A,B$ here for the two \emph{data} dimensions, so the physical dimensions are $A2^{H_*/2+2m_p}, B2^{H_*/2+2m_p}$. Reserve these small overheads and the source lengths before fixing \eqref{eq:port:21}, absorbing integer rounding into the rate gap. All row checks and exact inversion are unchanged. The reference comparison is against the same physical encoding of the maximally mixed message. On the data that is exactly $I/D$.
 
-For a product test with the reference at the small port, expand both arms of the tag circuit in Fourier coordinates as in Section~\ref{sec:rect}. The tensor tag and purity matrix units have Frobenius norm one, local conjugations preserve the grouping norm, and the joint absolute coefficient sum is at most $2^{H_*}$. Thus \eqref{eq:port:22} holds with this multiplier, using $D=AB$ in the denominator. The enlarged dimensions cost a further $2^{H_*/2+2m_p}$ in the two-list estimate. Without a reference the product bound applies in particular to either single marginal of an ordinary input. Hence the equality argument of Section~\ref{sec:qqend} applies. Discard bad original pairs by \eqref{eq:port:24} there, apply marginal domination on each lab separately, drop the opposite operation to test the nonidentity part, and apply the local purity bound. There is no changed-index case. The result is a fixed scalar identity up to exponentially small error.
+For a product test with the reference at the small port, expand both arms of the tag circuit in Fourier coordinates as in Section~\ref{sec:rect}. The tensor tag and purity matrix units have Frobenius norm one, local conjugations preserve the grouping norm, and the joint absolute coefficient sum is at most $2^{H_*}$. Thus \eqref{eq:port:22} holds with this multiplier, using $D=AB$ in the denominator. The enlarged dimensions cost a further $2^{H_*/2+2m_p}$ in the two-list estimate. Without a reference the product bound applies in particular to either single marginal of an ordinary input. Hence the equality argument of Section~\ref{sec:qqend} applies. Apply the one-sided key comparison \eqref{eq:qkey} (with identity word operations as in Section~\ref{sec:qqend}), apply marginal domination on each lab separately, drop the opposite operation to test the nonidentity part, and apply the local purity bound. There is no changed-index case. The result is a fixed scalar identity up to exponentially small error.
 
 For change use the split \eqref{eq:manysplit} with a small linear cutoff $R_*$ on both sides. A high component factors as a contraction preparing a return and a memory, followed by a map of norm $\le 2^{R_*/2}$ on memory and input leaving the return fixed. A low component has Bell-inserted environmental sum bounded by its physical dimension times $2^{-R_*}$ and unfolded norm at most $1+2^{R_*/2}$. The proof of small low--low accepted amplitude from Section~\ref{sec:rows} through Section~\ref{sec:real} needs only the following dimension substitutions.
 
 \par\noindent\textbullet\enspace In Lemma~\ref{lem:fourrows} normalize the two $M$ bounds by $A$ and $B$ respectively. The left Fourier estimate divides by $A$, cancelling the left bound. The new right Fourier estimate divides by $B$, cancelling the right bound. The two band-support traces coincide by polar decomposition of the \emph{prior array}, irrespective of output dimensions. Relocation of the split tags and the cuts at $R_*/12$ and $3\lfloor R_*/40\rfloor$ use no data dimension ratio. The projected-row Vandermonde degree is bounded by the number of padded left chunks. Thus the four-row estimate and the rectangle-weighted normalization in Section~\ref{sec:split} apply on independent tracial inputs.
-\par\noindent\textbullet\enspace For the mixed-message input comparison \eqref{eq:q20}, a relative Clifford of transport rank $v$ has largest normalized operator Schmidt coefficient $2^{-v/2}$. Indeed the local Bell Choi reduction is the normalized stabilizer projection of rank $2^v$. The other reduction has identical nonzero spectrum even at different widths. For $v\le16R_*$ there are at least $\log A-v$ symplectic pairs among the surviving left directions (codimension $v$, radical at most $v$). The two local basis changes leave at most $v$ active left qubits. These statements use just symplectic elimination as in Section~\ref{sec:frame}. The transfer with one control qubit on Bell copies therefore has the same cost $16R_*+8m_0+32(H_*+m_p)+8$, where $m_0$ is the row projection width. For $v>16R_*$ the scalar grouping norm on the normalized data term is $2^{-v/2}/\sqrt{AB}$, canceled by the two lists up to the tag and purity factors. The small-support expansion \eqref{eq:q19} does not change. This proves the comparison with independent tracial inputs using the header \eqref{eq:port:24} there on small ranks and product expansion on large ranks.
+\par\noindent\textbullet\enspace For the mixed-message input comparison \eqref{eq:q20}, a relative Clifford of transport rank $v$ has largest normalized operator Schmidt coefficient $2^{-v/2}$. Indeed the local Bell Choi reduction is the normalized stabilizer projection of rank $2^v$. The other reduction has identical nonzero spectrum even at different widths. For $v\le16R_*$ there are at least $\log A-v$ symplectic pairs among the surviving left directions (codimension $v$, radical at most $v$). The two local basis changes leave at most $v$ active left qubits. These statements use just symplectic elimination as in Section~\ref{sec:frame}. The transfer with one control qubit on Bell copies therefore has the same cost $16R_*+8m_0+32(H_*+m_p)+8$, where $m_0$ is the row projection width. For $v>16R_*$ the scalar grouping norm on the normalized data term is $2^{-v/2}/\sqrt{AB}$, canceled by the two lists up to the tag and purity factors. The small-support expansion \eqref{eq:q19} does not change. This proves the comparison with independent tracial inputs using the key comparison \eqref{eq:qkey} with idle transfers on small ranks (as in Section~\ref{sec:qqend}) and product expansion on large ranks.
 \par\noindent\textbullet\enspace For the true input in place of the mixed one use the no-reference product estimate from \eqref{eq:port:22} on the same product expansion. This is a squared acceptance probability, so the reference may be dropped at this step. Thus the entire low--low accepted amplitude can be removed on both inputs.
 
 In the nine remaining pairings, when the large port is factored on both arms one can place its prepared return with the opposite contraction and use the product bound with reference on $B$. When the two factorizations are opposite, use the two vector lists of Section~\ref{sec:rect}, grouping the operator indices of $A$ against all other indices. For example, with the ket ordinary at $A$, put $f_i$ for that ket after the ordinary $A$ map and $B$ preparation, and $g_{j'}$ for the bra after the ordinary $B$ map and $A$ preparation. With terminal memory maps $U_A,U_B$ and tested contraction $H$, the lists are $[U_A^* f_i]_{i'}$ and $[(H^*\otimes I)(U_B^*g_{j'}\otimes|a'\rangle)]_{j,a}$ at reference indices $a,a'$. They follow by moving the two terminal maps past the returns. Their squared norms are bounded by the large physical dimension and the small physical dimension times the bra band rank, respectively, times $(1+2^{R_*/2})^4$. Either band rank here suffices because \eqref{eq:port:22} already contains the smaller of the two. This handles both orders without invoking the reverse of \eqref{eq:port:22}.
@@ -5109,8 +5163,9 @@ For parameter order take $h_s$ much smaller than the data error exponents times 
 
 \emph{Scalar filters throughout \eqref{eq:port:21}.} We can include all scalar positive effects $0\le P\le I$ on the small input in conclusion 1 of Section~\ref{port:10}, that is, $\Lambda(T)=\operatorname{Tr}(PT)\pi$. In Section~\ref{port:10.1} use $W=(I\otimes\sqrt P)(C+i^j C')/2$, adding a mesh of the unit ball of such square roots. The log net cost is $O(NB^2)$ at mesh $2^{-10N}$ and the original functions are Lipschitz at most $2^{O(N)}$ with the same bounds as in Section~\ref{compression:9.3} (the mesh exponent may be increased by a constant). Thus the union fits since $B\le A$. Convex mixtures with a classical flag of such tests are also covered when the mixing law is input-independent. In particular the reduction does not lose a rate factor from ordinary postselection. General \eqref{eq:port:25} permits a quantum output correlated with the large lab. The product estimate with the reference on the small side does not bound this case. The efficient construction in Section~\ref{sec:unequal} avoids this additional hypothesis.
 
+\part{Interaction between two quantum shares}
 \section{Two quantum shares with a communication budget}\label{sec:budget}
-We return to equal quantum shares of $N/2$ qubits and $b=b_c+2b_q$ as in \eqref{eq:comm}. In the remaining sections a subscript on $\tau_d=I_d/d$ is a dimension unless a qubit count is specified. We take $N$ even, allowing a spare ignored position for odd total lengths. The three results below give the comparison principle, an entropy obstruction, and a benchmark for a restricted class of channels. The last does not restrict the quantifiers in Theorem~\ref{thm:interact}.
+We return to equal quantum shares of $N/2$ qubits and $b=b_c+2b_q$ as in \eqref{eq:comm}. In the remaining sections a subscript on $\tau_d=I_d/d$ is a dimension unless a qubit count is specified. We take $N$ even, allowing a spare ignored position for odd total lengths. The three results below give the comparison principle, an entropy obstruction, and a benchmark for a restricted class of channels. The last concerns a restricted model. The separate seeds below and the distributed labels of Sections~\ref{sec:bell} and~\ref{sec:color} give intermediate bounds. Sections~\ref{sec:threshold} and~\ref{sec:prefix} prove Theorem~\ref{thm:interact} for the unrestricted class.
 
 \begin{auxresult}[Separate seeds]\label{res:separate}
 Put
@@ -5120,7 +5175,7 @@ Put
 \end{equation}
 Every positive rate strictly below $L$ is attainable with purely
 exponential error. In particular the right limit at zero is $1/2$, and
-the positive-rate interval includes $0\le\kappa<1/14$. The construction
+this construction gives positive rate for $0\le\kappa<1/14$. The construction
 uses the zero-communication family of Section~\ref{sec:qq}, including
 its local marginal estimate. The reductions below use no finite-dimensional approximation of the
 laboratories. They give two per-share lengths, with $m$ inner qubits
@@ -5135,8 +5190,7 @@ proportional to $m$ is added at fixed $a$.
 \end{auxresult}
 
 \begin{auxresult}[Entropy exchange]\label{res:exchange}
-For every positive-rate
-subsequence with $\kappa>0$, let $\lambda_j$ be the nonzero
+For every positive-rate subsequence of exactly recoverable codes secure with vanishing error and $\kappa>0$, let $\lambda_j$ be the nonzero
 eigenvalues of the environment on the encoded Bell input. For every
 constant $\delta>0$,
 \begin{equation}\label{eq:budget:3}
@@ -5154,14 +5208,13 @@ qubit with vanishing error is impossible at zero communication. These
 are different conclusions, proved in Section~\ref{budget:6}.
 \end{auxresult}
 
-For the general capacity, combining with the zero-budget converse gives
+Combining the separate-seed construction with the two upper bounds gives
 \begin{equation}\label{eq:budget:4}
  \boxed{\quad L(\kappa)\ \le\ C_2(\kappa)\,
               \le\ \min\{1/2,1-2\kappa\}\quad}
  \qquad (0\le\kappa\le1/2).
 \end{equation}
-The entropy bound can be used together with \eqref{eq:budget:3}--\eqref{eq:budget:4}. The unrestricted mixed-encoder question in the interior
-is open here. Equation \eqref{eq:budget:19a} also gives a finite upper bound
+The entropy bound can be used together with \eqref{eq:budget:3}--\eqref{eq:budget:4}. The lower bound here is strengthened in \eqref{eq:curve}. Equation \eqref{eq:budget:19a} also gives a finite upper bound
 for small messages near the zero-capacity endpoint.
 
 \begin{auxresult}[Restricted joint returns]\label{res:limited}
@@ -5182,10 +5235,11 @@ mixtures.
   across the two laboratories is at most $2^b r_N$. This allows
   exponentially many distinct quantum return branches.
 
-The capacity of this union is exactly
+The capacity of this union for every $\kappa\ge 0$ is exactly
 \begin{equation}\label{eq:budget:5}
- \min\{1/2,1-2\kappa\}.
+ \min\{1/2,[1-2\kappa]_+\},
 \end{equation}
+which equals $\min\{1/2,1-2\kappa\}$ on $0\le\kappa\le 1/2$ and $0$ for $\kappa\ge 1/2$.
 The lower bound is existential, with exponential error, and holds more
 generally for $\limsup (b+2\log r_N)/N<1-R$ at $0<R<1/2$.
 The global Kraus rank refers to the physical channel after tracing out all
@@ -5710,7 +5764,7 @@ bits), compress one selected band isometrically, transfer up to
 $\ell$ of its qubits and use the reverse direction for a decision
 bit. The decision can be made on the retained system, including
 both labels. Two corresponding fixed valid encodings of orthogonal
-messages can be supplied from a prior. On any two orthogonal
+messages can be prepared in a prior. On any two orthogonal
 messages use both assignments of the decision as in \eqref{eq:budget:19}.
 The half trace distance of the retained states is at most
 $2\epsilon$. For any chosen orthonormal basis, comparison of
@@ -6500,12 +6554,14 @@ there are uniform polynomial-time codes with $\epsilon=2^{-\Omega(N)}$.
 The input theorem used here is the two-share zero-communication family
 specified in Section~\ref{bell:2}. There is no restriction on channel rank, shared prior
 dimension or number of turns beyond the charged convention. In
-particular the positive interval extends to every $\kappa<1/10$.
-Together with the interactive converse this gives
-\[
+particular this distributed label gives positive rate for every
+$0\le\kappa<1/10$. Together with Theorem~\ref{thm:intupper} this
+gives, for $0\le\kappa\le1/2$,
+\begin{equation}\label{eq:star}
  L_*(\kappa)\le C_2(\kappa)\le\min\{1/2,1-2\kappa\}.
-\]
-The upper and lower curves here still differ for $0<\kappa<1/2$.
+\end{equation}
+The stronger \eqref{eq:curve} replaces the left side of
+\eqref{eq:star} by $1/2-\kappa$.
 More precisely, for each fixed rational $\xi>0$ there are constants
 $c_\xi,C_\xi>0$ and a block construction with
 \[
@@ -6575,10 +6631,10 @@ Gaussian estimate on two independent input matrices. It does not take
 a net over channel dilations.
 \end{auxresult}
 
-Thus the union in the Proposition~\ref{res:limited} can also include all
+Thus the union in Proposition~\ref{res:limited} can also include all
 budget-permitted channels with $\Lambda(T)\le 2^{o(N)}$ (a prescribed
 common bound), and convex mixtures, with the same capacity
-$\min\{1/2,1-2\kappa\}$. This follows by intersecting the high-probability
+$\min\{1/2,[1-2\kappa]_+\}$ (equal to $\min\{1/2,1-2\kappa\}$ on $0\le\kappa\le 1/2$ and $0$ for $\kappa\ge 1/2$). This follows by intersecting the high-probability
 events and retaining the two upper tests of that proposition. Equation \eqref{eq:bell:6}
 alone does not give that capacity for the unrestricted class.
 
@@ -7373,7 +7429,7 @@ satisfying \eqref{eq:bell:5} nor Proposition~\ref{res:bell} requires a spatial r
 the original prior.
 
 \section{Interaction with a coarsened Bell label}\label{sec:color}
-We prove the remaining term in \eqref{eq:curve} with the same inner family and the weighted quadratic comparison of Section~\ref{bell:3}. The label read by the decoder is finer than the index of the Clifford applied to the data. Averaging all labels with a common index before estimating the test lets us charge the two directions of communication separately. The analysis through Section~\ref{color:6.3} treats every allowed channel. The subsequent uniform Haar estimate has a separate hypothesis on the Kraus matrices.
+We study another way of storing the label, using the same inner family and the weighted quadratic comparison of Section~\ref{bell:3}. It gives the common-unitary corollary and two intermediate rate bounds. The label read by the decoder is finer than the index of the Clifford applied to the data. Averaging all labels with a common index before estimating the test lets us charge the two directions of communication separately. The analysis through Section~\ref{color:6.3} treats every allowed channel. The subsequent uniform Haar estimate has a separate hypothesis on the Kraus matrices.
 
 \subsection{An outer code and its finite bound}\label{color:2}
 
@@ -7750,12 +7806,14 @@ The per-share storage is
 \]
 Choose $m/N$ slightly above the desired logical rate, leaving
 linear slack here, and use the fixed-loss inner theorem. Unused
-positions can be prepared independently and ignored. This proves
-the new term of \eqref{eq:curve}. All choices precede the selection of $T$.
+positions can be prepared independently and ignored. Since $b/N\to 2\kappa$, this proves achievability of every fixed
+$0<R<(1/2-3\kappa)/8$ by this construction. All choices precede
+the selection of $T$.
 
 \subsubsection{A polynomial-time alternative}\label{color:6.2}
 
-Here is an explicit tradeoff avoiding random tables. Use
+For $1/10\le\kappa<1/6$ the coarsened label admits a uniform
+polynomial-time implementation at every fixed $0<R<(1/2-3\kappa)/10$. Use
 $u=8m+\lambda,\ s=b+u+\lambda$ and the same $w$ as above.
 The choices can be made with $t=s-u\ge u$ in the stated range
 because $8(1/2-3\kappa)/10<2\kappa$ at $\kappa\ge 1/10$.
@@ -8252,8 +8310,1175 @@ trace at cost at most twice the mass. For $M=1$ simulation is exact.
 
 Thus centering allows a free signed constant. A constant subsystem need not give a constant channel. The cost in \eqref{eq:color:29} for the full class of interactive channels remains uncontrolled.
 
-\paragraph{Conclusion for general protocols.}
-Proposition~\ref{res:bell} gives \eqref{eq:star}. The two parameter choices in Sections~\ref{color:6.1} and~\ref{color:6.2} give the denominator $8$ and the efficient denominator $10$, respectively. For a fixed target strictly below an applicable bound choose design fractions with strictly positive storage and exponent margins. Since $b/(2N)=\kappa+o(1)$, integer rounding and the difference of the two budget conventions absorb only $o(N)$ of these margins. The upper tests in Sections~\ref{sec:cuts} and~\ref{budget:6} give \eqref{eq:curve}. This completes Theorem~\ref{thm:interact}. Section~\ref{color:6.3} proves Corollary~\ref{cor:common}. No restriction on the prior, the number of local Kraus operators or the number of charged turns entered the unrestricted lower bounds.
+\paragraph{Scope of the label constructions.}
+The construction of Proposition~\ref{res:bell} for \eqref{eq:bell:2} and those of Sections~\ref{color:6.1}--\ref{color:6.2} use a separate physical label. Section~\ref{color:6.3} gives Corollary~\ref{cor:common} with a completely tracial gauge. The next construction uses Bell tests inside the data block and a reversible flag. It achieves the lower bound of \eqref{eq:curve} without a common-unitary constraint.
+
+\section{Polynomial Bell signs and exact recovery}\label{sec:threshold}
+We now construct the code of Theorem~\ref{thm:interact}. Let $N=2n$ and
+$b=b_c+2b_q$ as in \eqref{eq:comm}. The only systems seen by the observer
+are the decoded output, including rejection, and the reference. We will
+use the same decoder on the actual and comparison channels. The first
+task is therefore to define that decoder even on a return that has
+probability zero under honest encoding.
+
+A seed chooses a local Clifford and its complex conjugate. To identify
+it we put two sets of Bell pairs inside the two blocks. The first set
+bounds the number of possible seeds on \emph{every} Bell basis vector.
+The second makes collisions rare on \emph{encoded} states. These
+properties play different roles. Rarity permits a comparison at the
+input. The list bound controls the expansion of the output test in
+Section~\ref{prefix:decoder}. Neither property alone permits the
+decoder to discard ties.
+
+\subsection{The inner code and the storage budget}\label{threshold:width}
+Fix $0\le\kappa<1/2$ and $0<R<1/2-\kappa$. Choose positive rational
+constants $R_0,\gamma,\alpha$ with $0<\gamma<1$ and
+\begin{equation}\label{eq:threshold:rate}
+ R<R_0<(1-\gamma)\alpha,\qquad 2\alpha+2\kappa<1,\qquad
+ a=\fl{\alpha N},\quad k=\fl{R_0N}.
+\end{equation}
+Here $\alpha$ is a local design fraction. We can replace $\kappa$
+in the strict constraint by a slightly larger rational number. Thus
+the algorithms need no oracle for a real rate or for the limit of a
+budget sequence. For large lengths $k/N\ge R$. One may also shorten
+to any smaller requested integer payload.
+
+We record precisely the inner estimates used together. On two
+$a$-qubit shares, for $k\le(1-\gamma)a$, there is one uniform
+polynomial-time family with exact recovery and constants $c_0,c_1,c_2>0$
+depending only on the fixed inner slack. Let $\varepsilon$ be its
+error in \eqref{eq:goal} for up to $c_0a$ classical bits of
+interaction, and take the supremum over message densities $\rho$.
+The estimates are
+\begin{equation}\label{eq:threshold:inner}
+ \varepsilon\le 2^{-c_1a},\qquad
+ \eta=\max_{i=1,2}\ \sup_{\rho}
+ \|\Tr_{\ne i}\Enc_{\rm in}(\rho)-\tau_{2^a}\|_1\le 2^{-c_2a}.
+\end{equation}
+Indeed use Theorem~\ref{thm:intlower}(1) with slack $\gamma/2$,
+as proved by \eqref{eq:qqdelta} and Lemma~\ref{lem:lift} in
+Sections~\ref{sec:qqend} and~\ref{sec:completion}. For the same
+family take one observable equal to the identity in \eqref{eq:prod}.
+As in Sections~\ref{budget:5} and~\ref{bell:2}, this compares the
+ordinary marginal for each good index and key with the corresponding
+marginal of $\sigma_K$. By \eqref{eq:qreport} on unchanged words,
+the key is exponentially close to uniform jointly with either local
+word. At a fixed independent index the effective key is a permutation
+of this key. Its uniform average gives the tracial marginal by
+Section~\ref{sec:qq}. The exceptional indices have exponentially
+small mass. Ignored pads can be made tracial by local preparation,
+which uses no communication. Fixing surplus logical qubits and
+discarding them on decoding preserves both estimates and recovery.
+We do not require joint traciality of the inner shares.
+
+Choose a small rational $\lambda>0$ relative to $\alpha$,
+$1-2\alpha-2\kappa$ and $c_0\alpha$. Next choose an integer
+$D>3/\lambda$, then a sufficiently small rational $\rho>0$.
+Take a power of two $B\ge4/\rho+22$, followed by a sufficiently large
+fixed power of two $P\ge4B$. With $\pow{x}$ denoting the largest
+power of two at most $x$, set
+\begin{equation}\label{eq:threshold:sizes}
+\begin{aligned}
+ S&=4BP^2,& q&=\pow{\rho N/S},& u&=Sq,& J&=2^u,\\
+ g&=2u,& h&=u\cl{\lambda N/u},& H&=h/q,& m&=a+h+g,\\
+ w&=n-2g-u-1,& T&=2m+20u,& d&=\cl{2w/q},& K&=BS .
+\end{aligned}
+\end{equation}
+The seed $z$ is uniform in $F^S$ for $F=\F_{2^q}$. By \eqref{eq:threshold:sizes} it has $u$ bits
+and $J$ possible values. The following table accounts for one side.
+The first four rows form the main block of width $w$, with the first
+three called the raw port of width $m$.
+\begin{center}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Register & Preparation & Qubits per side\\
+\midrule
+Inner share & Inner encoder & $a$\\
+First tag & Prescribed Bell signs & $h$\\
+Second tag & Standard Bell pairs & $g$\\
+Main padding & Tracial & $w-m$\\
+\midrule
+Two extra registers & Tracial & $2g$\\
+Last register & Flag on Alice, fixed padding on Bob & $u+1$\\
+\midrule
+Total & & $n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+There is no other stored index. For all sufficiently large $N$,
+\begin{equation}\label{eq:threshold:fit}
+\begin{gathered}
+ 2w\ge 2m+b+40u,\qquad 2(h+g)+2\le c_0a,\qquad 2Du\le c_1a/2,\\
+ H\ge S,\qquad DH>d+DS,\qquad T\le Bu,\qquad
+ S\le P^3,\qquad 4q\,2^{P-1}\ge 2w .
+\end{gathered}
+\end{equation}
+In fact $\rho N/2<u\le\rho N$, $\lambda N\le h<(\lambda+\rho)N$
+and $b=2\kappa N+o(N)$. The first storage margin is
+$2w-2m-b-40u=N-2a-b-2h-54u-2$.
+The choices of $\lambda$ and then $\rho$ leave this and the other
+two margins in the first line positive and linear in $N$.
+For $\rho$ small we have $h\ge u$ and
+$D(h-u)>2w+q$ since $D\lambda>3$. Dividing by $q$ proves the
+dimension inequality. Also $T/u\le N/u+20$, $P\ge4B$ implies
+$S\le P^3$, and $2^{P-1}$ eventually dominates $S/\rho$ as $P$
+increases at fixed $B,\rho$. Thus $q$ grows linearly with $N$,
+while $S,K,H,d$ are bounded independently of $N$.
+
+\subsection{A grid of Pauli directions}\label{threshold:grid}
+Use the nondegenerate binary symplectic pairing $[x,t]$ on the
+$2w$-bit Pauli space from Section~\ref{sec:frame}. The Hermitian
+representatives $P_x$ square to $I$ and are orthonormal for normalized
+trace. We construct $T$ rows $r_j(z)$ in independent batches of $u$,
+truncating only the last batch. The first $h$ rows occupy entire batches.
+
+Let $E/F$ have degree four. Each batch uses a grid of $P^2$
+independent uniform elements of $E$, indexed by $\F_P^2$. This
+takes $4P^2$ coordinates over $F$ per batch, so the $B$ available
+batches fit the seed. Ignore any unused batches. A batch consists
+of at most $S$ groups of $q$ rows, with possible truncation of
+the final group. Assign to them distinct graphs of degree at most
+two over $\F_P$. There are $P^3$ graphs and two distinct graphs
+meet at most twice. Thus $K$ bounds the total number of groups.
+
+On a graph, order the symbols as $A,X_1,\dots,X_{P-1}$.
+Pack a binary argument $t$ of length $2w$ into $d$ coordinates of
+$F$, padding the last coordinate with zeros. Pack four $F$-coordinates
+per coefficient in $E$, again padding as needed. With these coefficients
+form a polynomial $f_t$ in distinct squarefree monomials in the $X_j$,
+allowing the constant monomial. There are enough slots by
+\eqref{eq:threshold:fit}. Use the first $F$-coordinate of
+$A f_t(X_1,\dots,X_{P-1})$ as the group's $q$ output bits,
+truncating at the end if necessary. These bits are linear over
+$\F_2$ in $t$, so each has the form $[r_j(z),t]$.
+
+The first $h$ output bits grouped over $F$ are
+\begin{equation}\label{eq:threshold:poly}
+ f_1(z;t),\ldots,f_H(z;t).
+\end{equation}
+Each has degree at most $P$ in the $S$ seed coordinates over $F$
+and is linear over $F$ in the $d$ argument coordinates. Here one
+extends $t$ to all of $F^d$, allowing the padding bits in its last
+coordinate to vary. The multiplication table of $E$ over $F$ and
+coordinate projection give these polynomial expressions directly.
+
+\paragraph{Conditioning on one graph.}
+Fix all symbols outside the current graph, including the other batches.
+For a nonempty sum $x$ of current rows and any fixed nonzero binary
+argument $t$,
+\begin{equation}\label{eq:threshold:bias}
+ \left|\E\,(-1)^{[x,t]}\right|\le\theta,\qquad \theta=P\,2^{-4q}.
+\end{equation}
+Indeed $f_t$ is nonzero and has degree at most $P-1$. Its probability
+of vanishing is at most $(P-1)/|E|$ by the polynomial zero bound
+(obtained by induction on the variables and the univariate root
+bound). Otherwise the independent multiplier $A$ makes the product
+uniform, killing every nontrivial character of the retained bits.
+
+Earlier groups in the same batch may depend on the current graph.
+On each earlier graph at most two symbols remain variable. Including
+its multiplier, the expression is multilinear in these symbols.
+Its at most four coefficients are fixed binary linear maps from
+$t$ to $E$. They give at most $16q$ fixed binary forms. Replace that
+earlier group by these forms and one additional formal zero slot
+per earlier row. Each original row is a combination using its own
+zero slot with coefficient one and all other zero slots with coefficient
+zero. Its coefficient vector is therefore independent of the other
+rows' coefficient vectors, even if the physical rows coincide.
+Keep completed batches unchanged. The enlarged list is fixed under
+the conditioning, and its length at any prefix is at most $T+16u$.
+The zero slots will also permit an exact comparison of histories in
+Section~\ref{prefix:history}.
+
+\subsection{Selecting the Clifford and its first tag}\label{threshold:good}
+Call a seed good if the $T$ rows are independent, the alternating
+form on their span has rank at least $2m$, and the pairing matrix
+of the first $h$ against the remaining $T-h$ rows has rank $h$.
+Write $G$ for the good seeds and $p_{\rm bad}=1-|G|/J$.
+
+\begin{lemma}[Proportion of good seeds]\label{lem:threshold:rank}
+Binary elimination tests goodness and, for a good seed, produces
+a nondegenerate $2m$-space in the row span with a nondegenerate
+$2h$-subspace containing the first $h$ rows. We have
+\begin{equation}\label{eq:threshold:bad}
+ p_{\rm bad}\le K2^q\bigl(2^{T+16u-2w}+2^{-u}+2^{-4u}+3\theta\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By averaging the annihilator characters, a random row obeying
+\eqref{eq:threshold:bias} hits a fixed codimension-$c$ subspace
+with probability at most $2^{-c}+\theta$. The first dependence
+places a nonempty sum of a group in the enlarged earlier span.
+Union over groups and fewer than $2^q$ sums per group costs at most
+$K2^q(2^{T+16u-2w}+\theta)$.
+
+At the start of a batch let $Z$ be the radical of the preceding
+span. If $\dim Z\ge18u$, require independence of the batch rows
+as functionals on $Z$ under the pairing. The map from ambient rows
+onto $Z^*$ is surjective. In this batch the enlarged earlier list
+has at most $17u$ entries, so the preimage of their restricted span
+has codimension at least $u$. With all earlier batches fixed, the
+same group argument costs at most $K2^q(2^{-u}+\theta)$ in total.
+It does not condition on the success of groups that share symbols.
+On success, pairing a radical vector of the new row span with $Z$
+forces all its new coefficients to vanish. The new radical is then
+the kernel in $Z$ of the independent tests, dropping its dimension
+by the batch size. If $\dim Z<18u$, projection modulo the old span
+instead bounds the new radical by $\dim Z$ plus the batch size.
+Induction from zero keeps the radical dimension at most $19u$.
+The alternating rank is at least $T-19u\ge2m$.
+
+Finally freeze the batches after the first $h$ rows. Dependence of
+the later rows was already charged. For independent later rows the
+pairing map onto their dual has rank $T-h$. Expose the first $h$
+rows by groups. The enlarged earlier list has length at most
+$h+16u$ and $T-2h-16u\ge4u$. Failure now costs at most
+$K2^q(2^{-4u}+\theta)$. Adding the three estimates gives
+\eqref{eq:threshold:bad}.
+
+For a good seed the first $h$ rows span a space disjoint from the
+full radical. Extend this space to a linear complement of that
+radical within the row span. The complement is nondegenerate.
+Split off the nondegenerate part of the first $h$ rows, and pair
+their radical with dual partners in the perpendicular of that part.
+The pairs can be made hyperbolic by elimination. This uses at most
+$2h$ dimensions. Complete by hyperbolic pairs first to dimension
+$2h$ and then to $2m$, possible by the rank bound.
+\end{proof}
+
+Fix deterministic pivot and completion orders. Choose a Clifford
+$U_z$ on $w$ qubits taking the first tag's Pauli space onto the
+selected $2h$-space. Map the second tag and the inner qubits to
+the remaining pairs in the $2m$-space and complete on the other
+$w-m$ qubits as in Section~\ref{ap:rank}. For bad seeds use the
+identity. Complex conjugation changes only the signs of Hermitian
+Pauli representatives, so $\overline U_z$ implements the same action
+on labels.
+
+\subsection{Prescribing the signs for every possible return}\label{threshold:list}
+The seed has $S$ coordinates, while the tests in
+\eqref{eq:threshold:poly} give $H$ equations. We use the surplus
+equations to rule out a long list even when the argument $t$ is
+chosen after all the coefficients are known.
+
+\begin{lemma}[Polynomial Bell signs]\label{lem:threshold:list}
+Under \eqref{eq:threshold:fit}, for all sufficiently large lengths
+one can choose polynomials $Z_1,\ldots,Z_H$ over $F$ such that,
+for every $t\in F^d$, fewer than $D$ points $z\in F^S$ satisfy
+\begin{equation}\label{eq:threshold:list}
+ f_i(z;t)=Z_i(z)\qquad(1\le i\le H).
+\end{equation}
+The polynomials can be constructed deterministically, and the entire
+solution set for a given $t$ can be found deterministically, in time
+polynomial in $N$ at fixed design constants.
+\end{lemma}
+\begin{proof}
+Choose an integer $p>\max(P,D)$ and put
+\[
+ Z_i(z)=
+ \begin{cases}
+ z_i^p+L_i(z), & i\le S,\\
+ L_i(z), & S<i\le H .
+ \end{cases}
+\]
+Let each $L_i$ range over the linear combinations of all monomials
+of total degree less than $D$ in $S$ variables. Write $M_0$ for
+the number of monomials and $C=HM_0$ for the number of coefficients.
+
+\emph{Excluding $D$ simultaneous matches.}
+At $D$ distinct points, the $D$ evaluation rows on these monomials
+are independent, also over any extension field. For each chosen point
+and each other point take an affine linear form vanishing at the other
+and equal to one at the chosen point, using a coordinate in which
+they differ. Multiplying the $D-1$ forms gives the corresponding
+coordinate vector of evaluations.
+
+Consider each set of $D$ columns whose determinant $A$ is a nonzero
+polynomial in the $D$ point variables (each a vector of length $S$).
+On $A\ne0$, if \eqref{eq:threshold:list} holds at all $D$ points,
+the same minor solves for $D$ coefficients of each $L_i$. By Cramer's
+rule the full coefficient vector is a rational function of
+\[
+ \ell=d+DS+C-DH<C
+\]
+variables, namely $t$, the points and the free coefficients. With
+common denominator $A$ all numerator degrees and the denominator
+degree are at most a constant $e\ge1$ depending only on the design.
+Choose an integer $r_0$ large enough that
+\[
+ \binom{r_0+C}{C}>\binom{er_0+\ell}{\ell}.
+\]
+This is possible by comparing degrees in $r_0$. Substitute the
+rational expressions in all monomials of degree at most $r_0$ in
+$C$ variables and clear denominators by multiplying by $A^{r_0}$.
+The resulting polynomials in $\ell$ variables have degree at most
+$er_0$. Coefficient elimination gives a nontrivial linear dependence.
+The corresponding combination of the original distinct monomials
+is a nonzero polynomial vanishing on this rational image.
+
+Multiply one such polynomial for every minor that is not identically
+zero. The product is nonzero and its degree is bounded in terms of
+the design constants. For large $N$, search a grid with one more
+distinct field element per coordinate than this degree. A nonzero
+polynomial cannot vanish throughout the grid, by the univariate
+root bound applied successively. Select the first coefficient vector
+where the product is nonzero. Every $D$-tuple of distinct solutions
+would have an invertible minor and hence would force a zero there.
+This proves the list bound simultaneously for all $t$.
+
+\emph{Finding the list.}
+For fixed $t$, the first $S$ equations express $z_i^p$ as polynomials
+of strictly smaller total degree. Repeated substitution reduces
+each monomial to a combination of the $p^S$ monomials with all
+exponents below $p$. Each step lowers total degree on the replaced
+term and preserves its value on every solution. Any deterministic
+reduction order suffices. For each $i$, reduce the powers
+$1,z_i,\ldots,z_i^{p^S}$. A linear dependence in the spanning list
+gives a nonzero univariate polynomial that vanishes on the $i$th
+coordinate of every solution.
+
+For each univariate polynomial take its gcd with $X^{2^q}-X$,
+using repeated modular squaring. The gcd is a product of distinct
+linear factors over $F$. Split them with successive bits
+$\Tr_{F/\F_2}(cX)$ for a binary basis of $c$'s, taking gcds with
+the trace polynomial and with its translate by one. Nondegeneracy
+of the trace pairing separates any two roots. Check the Cartesian
+product of the resulting bounded root lists against every equation
+in \eqref{eq:threshold:list}. This includes the empty-list case.
+
+\emph{Uniformity.}
+All monomial counts, degrees, grid sizes and matrix dimensions used
+in the coefficient selection are bounded independently of $N$.
+There are only finitely many possible rounded values of $H,d$.
+For $q$ a power of two build $F$ by successive quadratic extensions
+from $\F_2$. At each stage the absolute trace is a nonzero linear
+map, since its defining nonzero polynomial has degree below the
+field size. Test basis elements until one of trace one is found.
+For such a $c$, $X^2+X+c$ has no root, since $x^2+x$ has trace
+zero. Adjoining a root doubles the degree. Two more steps give
+$E$. Arithmetic in a tower of binary degree $q$ takes polynomial
+time in $q$ by recursive multiplication and repeated squaring.
+The grid field $\F_P$ is fixed. Thus a single algorithm performs
+the selection and root searches for all large lengths.
+\end{proof}
+
+The list bound in Lemma~\ref{lem:threshold:list} is $D-1$.
+The separate bound $p^S$ only controls the cost of finding roots.
+In particular $D$ was chosen \emph{before} $\rho$ in
+Section~\ref{threshold:width}, whereas $S$ depends on $\rho$.
+This order will matter in the final exponent.
+
+\subsection{Two tags in a common Bell basis}\label{threshold:tags}
+For $\ell$ pairs let $\ket{\Phi}$ denote the normalized standard
+Bell vector and put $\ket{\Phi_t}=(I\otimes P_t)\ket{\Phi}$.
+For the same number of qubits write $Q_r=P_r\otimes\overline{P_r}$.
+Then
+\begin{equation}\label{eq:threshold:bell}
+ Q_r\ket{\Phi_t}=(-1)^{[r,t]}\ket{\Phi_t},\qquad
+ Q_r Q_s=Q_{r+s}.
+\end{equation}
+The first identity follows by transposing the first Pauli across
+$\ket{\Phi}$. The phases in the second identity cancel. A Clifford
+tensored with its conjugate permutes these checks according to its
+symplectic action and thus permutes the Bell basis up to phases.
+
+For good $z$, pull the first $h$ checks of Lemma~\ref{lem:threshold:rank}
+back through $U_z\otimes\overline U_z$. They act entirely on the
+first tag. Choose its Bell vector so their signs have binary exponents
+given by $Z_1(z),\ldots,Z_H(z)$ in the grouping of
+\eqref{eq:threshold:poly}. This requires solving $h$ independent
+linear equations on $2h$ bits. Nondegeneracy of the pairing makes
+the system surjective, and elimination selects a solution. For bad
+seeds use Bell label zero. The second tag always has label zero on
+its $g$ pairs. Both tags have tracial marginals for every $z$.
+
+Since $B,P,q$ are powers of two, so are $S,u,g$. In the same
+quadratic tower embed the $u$ seed bits injectively by padding into
+the coordinates of $c_z\in\F_{2^g}$. Let $M_z$ denote multiplication
+by $c_z$ in binary coordinates. For $y\ne z$ the map $M_y-M_z$
+is invertible. Before applying the main Clifford, each side uses
+the second tag to control the permutation
+\begin{equation}\label{eq:threshold:shift}
+ S_z\ket{x,e_1,e_2}=\ket{x,e_1+x,e_2+M_z x}
+\end{equation}
+on that tag and two extra, initially independent tracial registers
+of $g$ qubits each. Here addition is binary. This Clifford is real
+and self-inverse. Alice applies $V_z=(U_z\otimes I)S_z$ and Bob
+applies $\overline V_z$, with untouched factors understood.
+
+Let $C_z$ be the isometry from the two inner ports and all tracial
+pads obtained by inserting both prescribed tags and applying these
+local Cliffords. For now omit the final $u+1$ positions on each side.
+Put $\Pi_z=C_z C_z^*$. The two tag tests of this section are Bell projections
+tensored with identities, so all $\Pi_z$ are diagonal in the same
+Bell basis on the $w+2g$ pairs. A basis vector \emph{matches} $z$
+when it lies in the range of $\Pi_z$. The first tag checks are
+unaffected by \eqref{eq:threshold:shift}. Hence a good match forces
+\eqref{eq:threshold:list} on the main part of the Bell label.
+For every global Bell label there are at most $D-1$ good matches.
+Find them by Lemma~\ref{lem:threshold:list}, discarding bad seeds
+and checking both full tag labels by binary symplectic arithmetic.
+A specified seed of either type can also be tested directly.
+
+\begin{lemma}[Collision probability]\label{lem:threshold:collision}
+For $y\ne z$, on an encoding by $C_z$ with the indicated independent
+tracial pads, the probability of passing $\Pi_y$ is at most $2^{-g}$.
+This holds for every joint input of the two inner ports, including
+inputs entangled with a reference.
+\end{lemma}
+\begin{proof}
+Keep only the $g$ checks coming from the $X$ generators of the
+second tag at $y$. A nonempty product indexed by $x\ne0$ has
+physical $X$ shifts $(x,M_y x)$ on the two extra registers on each
+side. Pull back through the transformations at $z$. The inverse
+main Clifford may give any $X$ component $v$ on the second tag.
+Undoing \eqref{eq:threshold:shift} then gives extra shifts
+\[
+ (x+v,\ M_y x+M_z v).
+\]
+If the first vanishes, $v=x$ and the second is nonzero by
+invertibility of $M_y-M_z$. Thus every nonidentity product has
+zero expectation on the independent tracial extras. The identity
+term has weight $2^{-g}$ in the projection onto the retained checks.
+The full projection is dominated by this one.
+\end{proof}
+
+\subsection{A reversible flag for ties}\label{threshold:flag}
+In Alice's last $u+1$ qubits choose distinct computational states
+$\ket{*}$ and $\ket z$ for all $J$ seeds. Bob's last register is
+fixed padding, ignored on return. With $G$ from Section~\ref{threshold:good}, for $z\in G$ let
+\[
+ B_z=I-\prod_{y\in G\setminus\{z\}}(I-\Pi_y),
+\]
+the projection onto the union of the other good matches. Set
+$B_z=I$ for $z\notin G$. Each $B_z$ commutes with $\Pi_z$.
+The actual isometry, suppressing Bob's fixed padding, is
+\begin{equation}\label{eq:threshold:flag}
+ \widehat C_z=\ket{*}\otimes(I-B_z)C_z+\ket z\otimes B_z C_z .
+\end{equation}
+The encoder applies $\Enc_{\rm in}$, appends the pads, samples $z$
+uniformly and applies \eqref{eq:threshold:flag}. It computes the flag
+in the Bell basis and uncomputes the work, including the change of
+basis. For a good seed the flag is explicit on ties and is the star
+on a unique good match. A bad seed always has its explicit flag.
+
+Each column is isometric by the projection identity. On a fixed
+Bell basis vector at most one column can use the star. Explicit
+flags for different columns are orthogonal. Since the projections
+are diagonal in this basis, we obtain the operator identity
+\begin{equation}\label{eq:threshold:orth}
+ \widehat C_y^*\widehat C_z=\delta_{yz}I.
+\end{equation}
+In particular this construction needs no approximate correction
+of the ranges.
+
+To decode, change to the Bell basis coherently. Compute validity
+and a seed index according to the following rule.
+\begin{itemize}
+\item For the star require exactly one good match and use its index.
+\item For an explicit $z$ require both $\Pi_z$ and $B_z$ to be one
+on the basis label. Use $z$ in this case.
+\item Reject unused flags and all violations of these conditions.
+\end{itemize}
+On the valid part, keep the index, uncompute the list and erase the
+flag reversibly from the label and index. Undo the Bell basis change
+\emph{before} undoing the two local Cliffords. Remove the prescribed
+tags, discard pads and index, and use $\Dec_{\rm in}$. Only validity
+and the index may be recorded in this readout. In particular, for
+a superposition of unique and tied components within one column,
+a measurement of the flag would destroy their cross term. Reversible
+erasure preserves it. The successful outer decoder acts by the
+adjoints $\widehat C_z^*$ in orthogonal index blocks. Equation
+\eqref{eq:threshold:orth} and inner recovery give $\Dec\Enc=\iota$.
+
+Elimination, list computation and comparisons admit reversible
+implementations by saving and then erasing intermediate work.
+A symplectic elimination uses swaps, Hadamards, phase gates and
+controlled binary additions. To use an index in superposition,
+compute its polynomial-length gate description reversibly, execute
+the gates with controls and uncompute the description. Addressing
+any wire by a polynomial number of controlled swaps suffices. All
+gates belong to a fixed finite set with controlled versions. Neither
+algorithm enumerates the $J$ seeds. All scratch registers stay at
+the encoder or decoder.
+
+\paragraph{Changing only the input flag.}
+For the security comparison always put $\ket{*}$ at the input of
+the physical protocol, leaving the decoder unchanged. For a good
+seed the change has probability weight at most $(J-1)2^{-g}$ by
+Lemma~\ref{lem:threshold:collision} and the union bound for commuting
+projections. On a purification the difference of the two vectors
+is $(\ket z-\ket{*})\otimes B_z C_z$ applied to the initial vector,
+so its squared norm is at most twice that weight. Full state distance
+is bounded by twice vector distance. Charging two for a bad seed
+and averaging gives a uniform error bound
+\begin{equation}\label{eq:threshold:input}
+ e_{\rm in}=2p_{\rm bad}+2\sqrt{2J\,2^{-g}} .
+\end{equation}
+This comparison applies on every purification with the same two
+channels. On return the protocol can concentrate on ties, so all
+subsequent comparisons keep the decoder of \eqref{eq:threshold:flag}.
+
+\section{Security up to the two-share threshold}\label{sec:prefix}
+We prove the security assertion of Theorem~\ref{thm:interact}.
+After \eqref{eq:threshold:input} the flag and the opposite padding
+are fixed at the input. We absorb these two preparations into the
+laboratories while retaining all physical output positions. Our
+comparison will let the whole interaction run on independent tracial
+inputs. A pair of local isometries at its end will then use the idle
+inner shares. Sections~\ref{prefix:coefficient} and~\ref{prefix:history} establish
+the extraction bound for the two tags of Section~\ref{threshold:tags}.
+At the public cuts of Section~\ref{prefix:cut} we choose local isometries
+by Section~\ref{prefix:alignment} and bound their changes in
+Section~\ref{prefix:transition}. Only then do we analyze the decoder.
+
+\subsection{One Pauli coefficient with an arbitrary side algebra}\label{prefix:coefficient}
+Put $W=2^w$ and $r=2^m$. As in Section~\ref{sec:budget}, the
+subscript of $\tau_j$ denotes a dimension. Let $\phi$ be a normal
+positive functional on $M_W$ tensored with a von Neumann algebra
+$\mathcal B$, dominated by $\tau_W\otimes\nu$ for a normal positive
+functional $\nu$ on $\mathcal B$. Write $R$ for the side marginal
+in this subsection and $D_x=\phi(P_x\otimes\,\cdot\,)$. We use
+full dual norms of functionals. In finite dimensions these are
+trace norms.
+
+We give a variational argument for the weighted bound. For a positive
+functional $L$ and a self-adjoint functional $D'$ put
+\begin{equation}\label{eq:prefix:dual}
+ \langle D',D'\rangle_L
+   =\sup_{H=H^*}\{2D'(H)-L(H^2)\}.
+\end{equation}
+This is the squared dual norm on the real Hilbert completion for
+$L(H^2)^{1/2}$, after quotienting the kernel. Indeed optimization over
+scalar multiples of $H$ gives the squared continuity bound. Polarize
+where finite. Two continuous positive functionals have nonnegative
+inner product in this form. To see this, a maximizing sequence for
+the first can be replaced by its absolute values, which preserve
+the squares and increase the linear terms. The resulting sequence
+converges in the seminorm to the representing vector by completing
+the square. The second functional is nonnegative on every term and
+therefore on that vector.
+
+\begin{lemma}[Weighted coefficients]\label{lem:prefix:coefficient}
+For $Q_x=\langle D_x,D_x\rangle_R$ we have
+\begin{equation}\label{eq:prefix:walsh}
+\begin{gathered}
+ \|D_x\|^2\le R(1)Q_x,\qquad Q_0=R(1),\qquad \sum_x Q_x\le\nu(1),\\
+ \widehat Q(y)=\sum_x(-1)^{[x,y]}Q_x\ge0\qquad\text{for every }y .
+\end{gathered}
+\end{equation}
+If a random label $x$ has absolute bias at most $\theta$ on all
+nonconstant characters, then
+\begin{equation}\label{eq:prefix:one}
+ \E_x\|D_x\|\le
+ \sqrt{R(1)\bigl(W^{-2}\nu(1)+\theta R(1)\bigr)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first inequality tests self-adjoint contractions. The representing
+vector of $D_0=R$ is the identity. For the other assertions regularize
+the side weight to $L=R+\delta\nu$ with $\delta>0$. At this weight
+and at $\tau_W\otimes L$ the respective functionals are continuous
+by domination and Cauchy--Schwarz. In particular $\phi$ is dominated
+by $\delta^{-1}\tau_W\otimes L$.
+
+Expand a Hermitian test as $\sum_x P_x\otimes H_x$ with $H_x=H_x^*$.
+Its squared seminorm at $\tau_W\otimes L$ is $\sum_x L(H_x^2)$.
+Orthogonality and nonnegativity on pairs of positive functionals give
+\[
+\begin{aligned}
+ \sum_x\langle D_x,D_x\rangle_L
+ &=\langle\phi,\phi\rangle_{\tau_W\otimes L}\\
+ &\le\langle\phi,\tau_W\otimes\nu\rangle_{\tau_W\otimes L}
+   =\langle R,\nu\rangle_L\le\langle L,\nu\rangle_L=\nu(1).
+\end{aligned}
+\]
+Pairing $\phi$ with its conjugate by $P_y\otimes I$ gives the
+nonnegative Walsh transform, since conjugation changes the $x$th
+coefficient by $(-1)^{[x,y]}$. As $\delta\downarrow0$ the suprema
+in \eqref{eq:prefix:dual} increase to the ones for $R$, by testing
+each fixed $H$. The sums are finite, giving \eqref{eq:prefix:walsh}
+also for singular side densities.
+
+Walsh inversion now bounds $\E_x Q_x$ by
+$W^{-2}\nu(1)+\theta R(1)$, using $\sum_y\widehat Q(y)=W^2 Q_0$.
+Cauchy--Schwarz proves \eqref{eq:prefix:one}.
+\end{proof}
+
+\subsection{Extraction by short Pauli histories}\label{prefix:history}
+Let $(\phi_i)_i$ be a finite family as above, with marginals $R_i$
+and dominating functionals $\tau_W\otimes\nu_i$. Suppose
+$\sum_i R_i(1)=1$ and $\sum_i\nu_i(1)\le L$. Apply $U_z^{\mathsf T}$
+to the copy and keep the $m$ raw qubits, tracing away the rest.
+Call this extraction $\mathcal E_z$, acting trivially on the side.
+The transpose is in the computational basis.
+
+\begin{lemma}[Extraction on a complete cut]\label{lem:prefix:extract}
+For every such family the same deterministic list of Cliffords
+satisfies the following estimate under the uniform choice of seed $z$
+\begin{equation}\label{eq:prefix:extract}
+\begin{aligned}
+ \E_z\sum_i\|\mathcal E_z(\phi_i)-\tau_r\otimes R_i\|
+ &\le \xi(L),\\
+ \xi(L)&=K2^q\sqrt{2^{T+16u-2w}L+\theta}+2p_{\rm bad}.
+\end{aligned}
+\end{equation}
+The bound holds also for the conjugate list. For a copy of the
+whole $w+2g$ qubit input with domination by its tracial state
+tensored with $\nu_i$, it holds with $V_z^{\mathsf T}$ or
+$\overline V_z^{\mathsf T}$ followed by retention of just the raw port.
+\end{lemma}
+\begin{proof}
+For any ordered list of $\ell$ directions $v_1,\dots,v_\ell$,
+form the history isometry
+\[
+ \mathcal W_\ell\psi=2^{-\ell/2}\sum_{y\in\F_2^\ell}
+      W_y\psi\otimes\ket y,\qquad
+ W_y=P_{v_\ell}^{y_\ell}\cdots P_{v_1}^{y_1}.
+\]
+For one member $\phi$ of the family, denote by $\mathcal J_\ell^+$
+the resulting functional including the copy and by $\mathcal J_\ell$
+its restriction after dropping the copy. Since
+$\mathcal W_\ell\mathcal W_\ell^*\le I$,
+\begin{equation}\label{eq:prefix:history}
+ \mathcal J_\ell^+\le 2^\ell\,\tau_W\otimes\tau_{2^\ell}\otimes\nu .
+\end{equation}
+For a Hermitian Pauli $P'$ write
+$c_\ell(P')=\|\mathcal J_\ell^+(P'\otimes\,\cdot\,)\|$. The
+corresponding word blocks, indexed by $y,y'$, are
+$2^{-\ell}\phi(W_{y'}^*P'W_y\otimes\,\cdot\,)$.
+
+\emph{Selection of rows.}
+Taking linearly independent combinations of the formal slots cannot
+increase either the distance
+$\|\mathcal J_\ell-\tau_{2^\ell}\otimes R\|$ or $c_\ell(P')$.
+Extend the coefficient vectors of the chosen combinations to a
+binary basis, placing the unused generators on the left of each
+product. By the Pauli law the new history is obtained by permuting
+and rephasing the word basis, even if the physical rows repeat or
+vanish. For the distance, trace the unused indices. On each diagonal
+block the unused left product cancels in the traced copy. For
+$c_\ell(P')$, pinch those indices instead. Conjugating $P'$ by the
+unused product gives $P'$ up to a sign. Thus the norm of the pinching
+is the shorter coefficient norm, since the block weights are uniform
+and sum to one. Both operations are contractive. This holds pointwise
+even when selection depends on the seed.
+
+\emph{Increment of one group.}
+Add $d'\le q$ rows. In the new word coordinates the diagonal blocks
+after dropping the copy are $2^{-d'}\mathcal J_\ell$. For a nonzero
+difference $e\in\F_2^{d'}$ of new words, let $x(e)$ be the corresponding
+sum of new rows. If $U_y'$ denotes the product for a new word $y$,
+then $(U_{y+e}')^*U_y'$ is a phase times $P_{x(e)}$. Thus the blocks
+at difference $e$ form a block permutation of $2^{-d'}$ times copies
+of $\mathcal J_\ell^+(P_{x(e)}\otimes\,\cdot\,)$ up to phases.
+Their combined norm is $c_\ell(P_{x(e)})$. The triangle inequality
+bounds the increase of the distance by the sum of these norms over
+$e\ne0$.
+
+Enlarge the preceding list as in Section~\ref{threshold:grid}.
+Selection bounds each coefficient norm by the enlarged one without
+changing $x(e)$. Under the conditioning of \eqref{eq:threshold:bias}
+this enlarged list is fixed and its length $\ell'$ is at most $T+16u$.
+The marginal of the enlarged history after dropping the copy has
+mass $R_i(1)$, and the dominating side mass in
+\eqref{eq:prefix:history} is $2^{\ell'}\nu_i(1)$. By
+Lemma~\ref{lem:prefix:coefficient}, the conditional expected increase
+summed over the family is bounded by
+\[
+\begin{aligned}
+ 2^q\sum_i\sqrt{R_i(1)
+   \bigl(2^{\ell'-2w}\nu_i(1)+\theta R_i(1)\bigr)}
+ &\le 2^q\sqrt{2^{T+16u-2w}L+\theta}.
+\end{aligned}
+\]
+The empty history has zero distance. Remove the conditioning and
+sum over at most $K$ groups.
+
+\emph{Recovering the raw matrix factor.}
+On a good seed use selection again for the symplectic basis in
+Lemma~\ref{lem:threshold:rank}. In these coordinates the $r^2$
+word products are the logical Pauli basis up to phases. The
+orthonormal change of basis to $\sqrt r\,\ket a\bra b$ gives, for
+a retained joint functional with matrix blocks $Z_{bb'}$, history
+blocks
+\[
+ \frac{\delta_{aa'}}{r} Z_{bb'}\qquad
+       \text{in positions }(a,b),(a',b').
+\]
+Indeed each new operator has amplitude $1/\sqrt r$ and tracing
+the output gives $\delta_{aa'}$. The comparison has the same
+tracial multiplicity, so the distance equals that on the retained
+factor. Conjugating the copy by $U_z^{\mathsf T}$ pulls the test
+Paulis from the directions of $\overline U_z$, which agree up to
+sign with those of $U_z$. The same holds with the two interchanged.
+On bad seeds charge twice the total mass. This gives
+\eqref{eq:prefix:extract}.
+
+\emph{The two extra registers.}
+Include their copies in the side algebra at first, with their
+tracial factors in the dominating functional. Its mass is unchanged.
+After the main transpose keep the extras through $S_z^{\mathsf T}$
+from \eqref{eq:threshold:shift}, then trace them out. In the comparison
+the raw port is tracial and independent, while the extras may be
+correlated with the side. On every computational diagonal block
+of the second tag the shift is a permutation on the extras alone.
+Tracing them removes this permutation and leaves $\tau_r$ tensored
+with the original side marginal. Contractivity proves the assertion
+for both full transposes.
+\end{proof}
+
+\subsection{Public prefixes and the two local experiments}\label{prefix:cut}
+Fix an allowed protocol. Replace each quantum port by teleportation
+with fresh prior pairs as in Lemma~\ref{lem:lift}. This costs two
+classical bits per qubit including on entangled inputs. In the
+cyclic representation of the prior $\omega$ take the weak closures
+$\mathcal A,\mathcal B$ of the commuting local algebras. The prior
+is a vector state here, even when the original state was singular.
+At each turn the positive operator-valued Choi block of
+\eqref{eq:choi} has a positive square root in the local matrix
+algebra. To ensure compatible dilations across all prefixes without tracing out private work, compress the cumulative local effects after teleportation to the finite physical input and local prior algebra $\mathcal A$, obtaining positive operators $G_t\in M_d(\mathcal A)$ with $G_{\rm root}=I$, $\sum_{s\succ t}G_s=G_t$ at a send, $G_s=G_t$ at each prescribed receive branch, and terminal positive blocks $C^t$ satisfying $\sum_r C^t_{ri,rj}=(G_t)_{ij}$. Realizing each prefix by $G_t^{1/2}$, the map $G_t^{1/2}x\mapsto(G_s^{1/2}x)_{s\succ t}$ is isometric on the closed range of $G_t^{1/2}$ at a send (and uses one child at a time at a receive), intertwines the diagonal commutant action so its entries lie in the weakly closed local algebra $\mathcal A$, and extends isometrically on the kernel into an orthogonal summand; applying the same construction to the reshaped square root of $C^t$ realizes all terminal blocks and all joint products with $\mathcal B$ without inverting small eigenvalues or assuming finite dimension. As in Section~\ref{bell:5.1}, keep the private outcomes and dilation wires.
+
+Emit a multibit record one bit at a time from a stored outcome.
+Serialize simultaneous messages, ignoring data originally unavailable
+when choosing each operation. The prefix-free convention in
+Section~\ref{sec:intro} bounds the resulting depth by $b$. Carry
+terminated paths by identities at synchronized depths. At a complete
+cut write $t$ for a public prefix, $a_t,b_t$ for the numbers of bits
+sent by Alice and Bob and $A_t,B_t$ for their cumulative columns
+with incoming messages prescribed. These columns act on the
+$w+2g$ physical input qubits per side and the prior. Following
+\eqref{eq:color:7}, give each side fair fictitious incoming bits to get
+\begin{equation}\label{eq:prefix:cut}
+ \sum_t2^{-b_t}A_t^*A_t\le I,\qquad
+ \sum_t2^{-a_t}B_t^*B_t\le I .
+\end{equation}
+The actual joint cut is normalized on every input. At a transition
+the receiver's isometry cancels first by commutation, then the
+sender's complete instrument sums to the identity. The same
+normalization holds at the final local outputs.
+
+Let $F_t,D_t$ be the normalized partial traces of $A_t^*A_t,B_t^*B_t$
+over the respective physical inputs. These positive effects belong
+to commuting prior algebras. The joint experiment on independent
+tracial dummies and the two inequalities in \eqref{eq:prefix:cut}
+give
+\begin{equation}\label{eq:prefix:mass}
+ \sum_t\omega(F_tD_t)=1,\qquad
+ \sum_t\omega(D_t)\le2^b,\qquad \sum_t\omega(F_t)\le2^b .
+\end{equation}
+
+For a seed $z$, the active column $A^1_{tz}$ appends locally purified
+tracial pads to the raw port, applies $V_z$, and feeds the result to
+$A_t$. The passive column $A^0_{tz}$ keeps the entire raw port idle,
+including both tags, and feeds $A_t$ an independent locally purified
+tracial dummy. Define $B^1_{tz},B^0_{tz}$ with $\overline V_z$ in
+the active column. We can embed both alternatives into common
+private spaces. At this stage the raw inputs are still free variables.
+
+\subsection{Aligning a local column}\label{prefix:alignment}
+Apply $A_t$ to half of a normalized physical Bell vector. Test the
+other half and the full commutant $\mathcal A'$ of the local prior
+algebra, discarding all local output wires. The resulting functional
+is dominated by the tracial state of the copy tensored with the
+restricted prior, since the local column is a contraction commuting
+with the tested algebra. Weight it by inserting $D_t^{1/2}$ on both
+sides of each test. The resulting functional $\phi_t$ has side
+marginal $R_t$ and dominating side functional $\nu_t$ given by
+\[
+ R_t(H)=\omega(F_t D_t^{1/2}H D_t^{1/2}),\qquad
+ \nu_t(H)=\omega(D_t^{1/2}H D_t^{1/2})\quad (H\in\mathcal A').
+\]
+In particular their masses are $\omega(F_tD_t)$ and $\omega(D_t)$.
+The weighting needs no commutation between $D_t$ and $H$.
+
+Now give Alice half of a raw Bell vector with external copy, and
+weight by $D_t^{1/2}$ before applying Bob's column. Under $A^1_{tz}$
+the tested functional is exactly $\mathcal E_z(\phi_t)$ for the
+full transpose in Lemma~\ref{lem:prefix:extract}. Indeed the Bell
+vector on the raw port and the locally purified pads together
+constitute a physical Bell vector. Move $V_z$ across it by
+transposition and trace out the private pad partners. Under $A^0_{tz}$
+the external raw copy is tracial and independent, giving
+$\tau_r\otimes R_t$. By \eqref{eq:prefix:mass} the lemma applies
+with $L=2^b$ to the entire cut.
+
+Apply \eqref{eq:alignall} and \eqref{eq:alignisometry} to these
+two vector functionals for each $t,z$. The tested algebra includes
+all external raw matrices and $\mathcal A'$. Hence the aligning
+isometry $L^A_{tz}$ is trivial on the external copy and belongs
+to $\mathcal A$ with Alice's private matrix wires by the bicommutant
+theorem. Enlarge these wires by a flag, with the target in flag
+zero. This choice is independent of the actual inner input. Writing
+$Z_{tz}=A^1_{tz}-L^A_{tz}A^0_{tz}$, we obtain
+\begin{equation}\label{eq:prefix:local}
+ \E_z\sum_t(\tau_r\otimes\omega)
+           \bigl(Z_{tz}^*Z_{tz}D_t\bigr)\le\xi(2^b).
+\end{equation}
+Here the external Bell copy implements normalized trace, and the
+weight can be moved into the square because $D_t$ commutes with
+Alice's column and alignment. Exchanging the sides gives $L^B_{tz}$
+and the corresponding estimate with weight $F_t$. The two
+isometries commute on their separate wires.
+
+\subsection{Changing the alignments along the tree}\label{prefix:transition}
+Fix an arbitrary purified logical input. Include the inner encoder's
+environment in the purification. Conditional on $z$, the prescribed
+Bell tags are independent of the inner encoding and have tracial
+one-side marginals. Thus each raw marginal is within $\eta$ of
+$\tau_r$ by \eqref{eq:threshold:inner}. We use the Hilbert norm
+on the orthogonal blocks $(z,t)$, with seed amplitude $1/\sqrt J$
+and the actual subnormalized vectors at each prefix. In expressions
+for vectors we suppress the common input and the block subscripts.
+At every cut,
+\begin{equation}\label{eq:prefix:errors}
+\begin{aligned}
+ \|(A^1-L^A A^0)B^0\|&\le d_0,&
+ \|A^0(B^1-L^B B^0)\|&\le d_0,\\
+ d_0&=\sqrt{\xi(2^b)+4\eta}.
+\end{aligned}
+\end{equation}
+Indeed the passive Bob column leaves Bob's raw port idle and its
+dummy gives exactly the weight $D_t$ of \eqref{eq:prefix:local}.
+Thus the first square tests only Alice's ordinary raw marginal.
+For each fixed seed its positive test has norm at most four, since
+the difference is between two isometries into the complete cut.
+Replacing that marginal by the tracial state therefore costs at most
+$4\eta$ even when the input depends on $z$. The other square uses
+only Bob's raw marginal. In particular we never replace the joint
+raw input by a product.
+
+Compare the vectors at depth $i$
+\[
+ X_i=A^1B^1,\qquad Y_i=L^A L^B A^0B^0 .
+\]
+At cut zero choose the alignments to identify the two local
+preparation isometries exactly on their ranges, extending by flags.
+Then $X_0=Y_0$. To pass from a parent $t$ to its children $s$ let
+$M_s,N_s$ be the next Alice and Bob columns, with identities on old
+flags. The combined transition $\mathcal V$ is isometric. In
+particular $X_{i+1}=\mathcal V X_i$.
+
+Suppose Alice sends. Then $\sum_s M_s^*M_s=I$ over this parent's
+children and each $N_s$ is isometric. Between $\mathcal V Y_i$
+and $Y_{i+1}$ insert the vector with child blocks
+\begin{equation}\label{eq:prefix:middle}
+ (L^A_{sz}M_s A^0_{tz})(N_s L^B_{tz}B^0_{tz}) .
+\end{equation}
+This changes the sender's alignment first. We detail the two
+differences since the sender's individual outcomes need not be
+isometric.
+\begin{enumerate}
+\item In the first difference remove the common isometry
+$N_s L^B_{tz}$ by commutation. On Alice's side insert $M_s A^1_{tz}$
+between $M_s L^A_{tz} A^0_{tz}$ and $L^A_{sz}M_s A^0_{tz}$.
+The first term in the triangle inequality gives the parent Alice
+error after summing the squares over the complete instrument.
+In the second restore the isometry $N_s$ on the passive Bob side.
+This gives the child Alice errors in square sum.
+\item In the second difference remove the common isometry
+$L^A_{sz}$, leaving $M_s A^0_{tz}$ passive. On Bob's side insert
+$N_s B^1_{tz}$ between $N_s L^B_{tz}B^0_{tz}$ and
+$L^B_{sz}N_s B^0_{tz}$. Isometry of $N_s$ and completeness of
+the $M_s$ give the parent Bob error for the first term. The other
+term gives the child Bob errors in square sum.
+\end{enumerate}
+When Bob sends, change Bob's alignment first and interchange the
+roles throughout. Thus even when the sender depends on the parent,
+the bound at each parent is the sum of its two errors and the two
+norms of its child errors. No sender alignment has been cancelled
+through a nonisometric outcome. Minkowski's inequality over parents
+and seeds, followed by \eqref{eq:prefix:errors}, gives
+\[
+ \|X_{i+1}-Y_{i+1}\|
+ \le\|X_i-Y_i\|+\|\mathcal VY_i-Y_{i+1}\|
+ \le\|X_i-Y_i\|+4d_0 .
+\]
+Final local outputs and padding require at most two additional
+transitions. Twice vector distance bounds full state distance,
+so the entire comparison before decoding costs at most
+\begin{equation}\label{eq:prefix:tree}
+ e_{\rm tree}=8(b+2)\sqrt{\xi(2^b)+4\eta}.
+\end{equation}
+
+The passive interaction runs entirely on independent dummies.
+Consequently it can run before the inner shares arrive. Its outputs
+and private wires, the sampled seed $z$, its two Bell tags and the
+terminal record $t$ form an input-independent commuting prior.
+Indeed one may take the state of this experiment on the enlarged
+local algebras, with separate finite matrix factors and common
+classical direct-sum blocks. Only the terminal isometries then act
+on this prior and the two idle inner shares. The intermediate
+alignments were used solely for the norm estimate. We apply the
+same actual decoder on both sides of \eqref{eq:prefix:tree}, so
+this error carries no factor for the number of candidate indices.
+
+\subsection{The decoder on arbitrary returns}\label{prefix:decoder}
+Let $\mathcal Y$ be the logical channel of the passive experiment
+including the actual decoder. Put $M=2^k$ and
+\[
+ \mathcal Z(X)=X-\tau_M\Tr X,\qquad \|\mathcal Z\|_\diamond\le2 .
+\]
+All terms below use the same passive experiment. In its prior $z$
+is the \emph{input} seed. We write $y$ for a candidate \emph{output}
+seed. The fixed padding on Bob's output can be discarded locally.
+The list bound controls the number of factors in the expansion
+of Section~\ref{prefix:expansion}, and Section~\ref{prefix:cross}
+estimates each pair of terms using the inner code.
+
+\subsubsection{A bounded expansion for each candidate}\label{prefix:expansion}
+For $y\in G$ the adjoint of \eqref{eq:threshold:flag} is
+\begin{equation}\label{eq:prefix:expansion}
+ \widehat C_y^*=C_y^*\left[
+  \bra y\otimes I+
+  (\bra{*}-\bra y)\otimes
+   \prod_{j\in G\setminus\{y\}}(I-\Pi_j)\right].
+\end{equation}
+For $y\notin G$ it is just $C_y^*(\bra y\otimes I)$.
+Since $C_y^*\Pi_y=C_y^*$, expanding the product annihilates
+every term with at least $D-1$ other indices. Such a term would
+require $D$ simultaneous good matches, excluded by
+Lemma~\ref{lem:threshold:list}. This is an operator identity on
+the entire physical space.
+
+Each $\Pi_j$ is an average of signed products of local Pauli
+unitaries. Indeed the joint Bell projection on $h+g$ pairs is
+the product of $2(h+g)$ commuting sign projections from
+\eqref{eq:threshold:bell}, conjugated by local Cliffords. Its
+$2^{2(h+g)}$ terms have total absolute weight one. The same bound
+holds under multiplication of these expansions. Including the
+terminal isometries, Alice's flag bra and the local inverses in
+$C_y^*$, each summand before the prescribed joint tag bra is a
+pair of commuting local contractions. For each $y$ the sum of
+absolute coefficients is bounded by
+\begin{equation}\label{eq:prefix:weight}
+ 1+2\sum_{s=0}^{D-2}\binom{J-1}{s}
+       \le L_0,\qquad L_0=3D J^{D-1}.
+\end{equation}
+This expansion is only for the analysis. The decoder uses the
+polynomial list algorithm of Section~\ref{threshold:list}.
+
+\subsubsection{Cross terms from two physical completions}\label{prefix:cross}
+Fix $y$. Let $E_j$ be a product contraction from this expansion
+followed by the common tag bra. Keep all environments and pads
+until taking the partial trace. Write $\mathcal Y_{js}$ for the
+message map using $E_j$ on the ket and $E_s$ on the bra, then
+tracing those wires and applying the inner decoder. The input
+includes the prior and the inner encoding. For each
+$\ell=0,1,2,3$ a physical success operation on the inner shares
+has amplitude
+\begin{equation}\label{eq:prefix:amplitude}
+ \frac{E_j+i^\ell E_s}{2\sqrt2}.
+\end{equation}
+Use a fresh Bell control $(\ket{00}+i^\ell\ket{11})/\sqrt2$.
+Coherently control the two local contractions on their respective
+halves, taking common success spaces and separate failure flags.
+Project each control onto $\ket{+}$. The two overlaps contribute
+the factor $1/2$ in \eqref{eq:prefix:amplitude}.
+
+Alice teleports her $h+g$ tag halves to Bob with $2(h+g)$ bits
+and sends one local success bit. Bob performs the prescribed Bell
+test and reports joint success with one bit. Use the same ports
+on failure. Corrected teleportation implements the identity on
+the off-diagonal blocks as well, by Lemma~\ref{lem:lift} and its
+Bell-vector calculation. The total cost is at most $2(h+g)+2$
+classical bits, within \eqref{eq:threshold:fit}. Here $y,j,s,\ell$
+are fixed in each application of the inner bound. The experiment
+requires no communication to name them.
+
+Let $\mathcal A_\ell$ denote this success map after inner decoding
+and let $\mu_\ell=\Tr-\Tr\circ\mathcal A_\ell$ be the failure
+functional. Assume $k\ge1$, as holds eventually. On failure both
+sides can return their parts of a fresh honest inner encoding
+of a fixed basis state from the prior. For two orthogonal choices
+$c=0,1$ let $\sigma_c=\iota(\ket c\bra c)$. By exact recovery
+the two complete decoded channels are
+\[
+ \mathcal T_{\ell c}=\mathcal A_\ell+\sigma_c\mu_\ell .
+\]
+By \eqref{eq:threshold:inner} each admits a simulator with identity
+weight $p_{\ell c}$ and full diamond error at most $\varepsilon$.
+Centering kills the replacement, so
+\[
+ \|\mathcal T_{\ell c}\mathcal Z-p_{\ell c}\iota\mathcal Z\|_\diamond
+      \le 2\varepsilon .
+\]
+Test the two \emph{uncentered} comparisons on $\ket0\bra1$ and
+take the corresponding accepting off-diagonal entry. Both added
+failure terms have zero such entry, and the input is traceless.
+It follows that $|p_{\ell0}-p_{\ell1}|\le2\varepsilon$. Subtracting
+the centered comparisons and using $\|\sigma_0-\sigma_1\|_1=2$
+gives
+\[
+\begin{aligned}
+ 2\|\mu_\ell\mathcal Z\|_\diamond
+  &\le 4\varepsilon+2|p_{\ell0}-p_{\ell1}|\le8\varepsilon,\\
+ \|\mathcal A_\ell\mathcal Z-p_{\ell0}\iota\mathcal Z\|_\diamond
+  &\le 6\varepsilon .
+\end{aligned}
+\]
+Only the two complete channels have been subject to the inner
+theorem. No conditioning on successful flags is needed.
+
+With the ket convention above, expanding \eqref{eq:prefix:amplitude}
+gives $\mathcal Y_{js}=2\sum_{\ell=0}^3 i^\ell\mathcal A_\ell$.
+Thus for a possibly complex scalar $c_{js}$,
+\begin{equation}\label{eq:prefix:cross}
+ \|\mathcal Y_{js}\mathcal Z-c_{js}\iota\mathcal Z\|_\diamond
+ \le48\varepsilon .
+\end{equation}
+Expand the ket and bra by \eqref{eq:prefix:expansion} and sum the
+$J$ index blocks. By \eqref{eq:prefix:weight} and \eqref{eq:prefix:cross} the discrepancy for
+outer success costs at most $48J L_0^2\varepsilon$. This branch
+includes any rejection by the inner decoder. Since
+$\Tr\circ\iota\mathcal Z=0$, the discrepancy in the outer failure
+flag is minus the partial trace of the success discrepancy, tensored
+with the rejection state. This costs at most the same amount even
+after amplification. Finally $\mathcal Y\mathcal Z$ and
+$\iota\mathcal Z$ preserve adjoints. Averaging the comparison
+with its adjoint-preserving conjugate
+$\Phi^\sharp(X)=\Phi(X^*)^*$, an isometry for diamond norm,
+allows the real part of the coefficient. We obtain a real $p$ with
+\begin{equation}\label{eq:prefix:center}
+ \|\mathcal Y\mathcal Z-p\,\iota\mathcal Z\|_\diamond\le e,
+ \qquad e=96J L_0^2\varepsilon .
+\end{equation}
+The sign and magnitude of $p$ still need control.
+
+\subsubsection{Restoring positivity}\label{prefix:repair}
+Put $H_0=\mathcal Y(\tau_M)-p\,\iota(\tau_M)$. It is Hermitian,
+dephased between acceptance and rejection, and has trace $1-p$.
+Equation \eqref{eq:prefix:center} is exactly the bound by $e$ on
+the distance of $\mathcal Y$ from $p\,\iota+H_0\Tr(\,\cdot\,)$.
+We show that a physical simulator as in \eqref{eq:goal} costs at
+most $7e+4/M^2$ in total.
+
+If $p<0$, test a normalized Bell input with the accepting Bell
+projector. The replacement contributes $\Tr(H_{0,\acc})/M^2$,
+where $H_{0,\acc}$ is the accepting block. Its trace is at most
+$1-p$ because the rejection block is nonnegative. Positivity of
+the actual output gives
+\[
+ 0\le p+(1-p)/M^2+e,\qquad
+ |p|\le 2(e+M^{-2})\quad(M\ge2).
+\]
+Use $\mathcal Y(\tau_M)\Tr(\,\cdot\,)$ as simulator. The error is
+at most $e+2|p|$ by \eqref{eq:prefix:center}.
+
+For $p\ge0$ let $x=\Tr (H_0)_-$ be the mass of the negative part.
+If the accepting block has a nonnegative eigenvalue, take the
+corresponding unit eigenvector as input and the entire negative
+projection as output test. The identity contribution vanishes,
+so $x\le e$. If all accepting eigenvalues are negative, omit a
+least negative accepting direction from the test and use that
+direction as input. The omitted magnitude is at most $x/M\le x/2$,
+giving $x\le2e$ in all cases.
+
+For $0\le p\le1$ replace $H_0$ by its positive part scaled to
+trace $1-p$, using zero when that trace is zero. The trace-norm
+cost is $2x$. For $p>1$ take the identity alone. In this case
+$p-1\le x$ and $\|H_0\|_1=1-p+2x\le2x$. Each change bounds the
+diamond cost as well, since preparation times trace has diamond
+norm equal to the trace norm of the prepared operator. We have
+obtained one physical mixture independent of the input and of
+its reference.
+
+\subsection{Error, uniformity and the first zero}\label{prefix:finish}
+Combining \eqref{eq:threshold:input}, \eqref{eq:prefix:tree},
+\eqref{eq:prefix:center} and Section~\ref{prefix:repair} bounds
+the actual code's full diamond error by
+\begin{equation}\label{eq:prefix:final}
+\begin{aligned}
+ \varepsilon_{\rm out}\ \le\ &
+  2p_{\rm bad}+2\sqrt{2J\,2^{-g}}
+    +8(b+2)\sqrt{\xi(2^b)+4\eta}\\
+ &{}+672J L_0^2\varepsilon+4\cdot 2^{-2k}.
+\end{aligned}
+\end{equation}
+The first two comparisons hold on every purification for common
+maps. The Hermitian block embedding and Jordan decomposition in
+Section~\ref{sec:intro} give their diamond bounds. The signed
+comparisons of Section~\ref{prefix:decoder} already use diamond norms.
+
+The margins in \eqref{eq:threshold:fit} give
+$T+16u-2w+b\le-4u$ and $q\le u/4$. In particular the two parts
+of the square-root term in \eqref{eq:prefix:extract} at $L=2^b$
+are bounded after multiplication by $K2^q$ by $K2^{q-2u}$ and
+$K\sqrt P\,2^{-q}$, respectively. Equation \eqref{eq:threshold:bad}
+is exponentially small as well. Since $q,u$ are linear in $N$
+and $g-u=u$, the flag term and the tree term have pure exponential
+decay, even with the factor $b+2=O(N)$. For the expansion of the
+decoder we have
+\begin{equation}\label{eq:prefix:exponent}
+ J L_0^2\varepsilon
+ \le 9D^2\,2^{(2D-1)u-c_1a}
+ \le 9D^2\,2^{-c_1a/2}.
+\end{equation}
+The choice of $D$ before $\rho$ is essential in \eqref{eq:prefix:exponent}. The much larger
+degree bound $p^S$ of the coordinate root searches would not justify
+this exponent. Finally $k$ grows linearly by \eqref{eq:threshold:rate}.
+Thus \eqref{eq:prefix:final} is $2^{-\Omega(N)}$ at every fixed
+strict rate.
+
+All design constants can be fixed at rational values within the
+strict margins, taking smaller positive rational inner bounds if
+needed. Lemmas~\ref{lem:threshold:rank} and~\ref{lem:threshold:list}
+and Section~\ref{threshold:flag} give uniform polynomial-time
+algorithms for the seed-dependent operations, including fallback
+on bad seeds. The grid and coefficient searches may have very
+large constants at fixed slack. They do not require advice indexed
+by the block length. The physical encoder and decoder never operate
+on a prior algebra or synthesize the comparison isometries. For
+infeasible small lengths one may use zero payload. For odd $N$
+use the construction on $N-1$ positions, with one fixed, ignored
+position. This changes no limiting budget or strict rate margin.
+
+Taking the supremum over $R$ proves $C_2(\kappa)\ge1/2-\kappa$
+for $0\le\kappa<1/2$. The upper bound follows from
+Theorem~\ref{thm:intupper} with $t=2$ and $\alpha_1=\alpha_2=1/2$.
+The two cuts and the common binary decision in Section~\ref{sec:cuts}
+give the half-rate ceiling and $2[1/2-\kappa]_+$, respectively,
+with the zero-budget case covered by Theorem~\ref{thm:vector}.
+The reserve for the decision and integer rounding cost only $o(N)$
+at the limiting endpoint. At and above $1/2$ the capacity is
+therefore zero, while every smaller nonnegative budget permits
+positive rate. This proves \eqref{eq:curve} and \eqref{eq:firstzero}
+and completes Theorem~\ref{thm:interact}.
+
+\subsection{Why the lower line need not be the capacity}\label{prefix:rank}
+A stronger intermediate requirement helps explain the slope of
+the construction. Consider in isolation $m$ raw qubits maximally
+entangled with a reference $R$, a tracial gauge of $w-m$ qubits
+and a unitary on the $w$ qubits. Let $X$ consist of $s$ physical
+positions. Both marginals $R$ and $X$ are tracial. A purification
+of $RX$ uses the other $w-s$ positions and $w-m$ purifying qubits,
+so $\rho_{RX}$ has rank at most $2^{2w-s-m}$. Testing its support
+and the complement against the tracial state of dimension $2^{m+s}$
+gives
+\begin{equation}\label{eq:prefix:support}
+ \|\rho_{RX}-\tau_{2^m}\otimes\tau_{2^s}\|_1
+ \ \ge\ 2\left(1-\min\{1,2^{2w-2s-2m}\}\right).
+\end{equation}
+For a single fixed cut this is sharp. Put as many gauge positions
+as possible in $X$. Exactly $[m+s-w]_+$ Bell pairs then survive
+between $R$ and $X$, with all other factors tracial. The resulting
+state is flat on its support and attains \eqref{eq:prefix:support}.
+Even one surplus qubit gives distance at least $3/2$. Retaining the
+seed in a direct sum cannot reduce this bound.
+
+Thus an argument requiring vanishing raw-reference distance for
+$s=\fl{b/2}$ on each side, when $s\le w$, needs $m\le w-\fl{b/2}$
+eventually. Either direction can use the whole allowance in separate
+experiments. The leading storage constraint of
+\eqref{eq:threshold:fit} has precisely this form, with $k\le m$.
+The security definition \eqref{eq:goal} tests only the final decoded
+message, including rejection, and its original reference. It discards
+the gauge, outer labels, public history and private work. We have no
+implication from this definition to the stronger intermediate
+requirement for arbitrary codes. In particular
+\eqref{eq:prefix:support} gives no converse matching the lower line.
+
 \section{Finite verification and scope}\label{sec:scope}
 The companion verification program uses only the Python standard library. Its integer, rational and small matrix tests are finite checks of specified identities. They do not optimize the diamond norm over attacks, approximate arbitrary von Neumann algebras by matrices, implement the entire code at an asymptotic threshold or certify an asymptotic probability bound.
 
@@ -8279,6 +9504,60 @@ A rank-two example with three tags compares the ambient trace, the normalized su
 
 The projective walk tests check 4,096 words and 21,756 ordered pairs of distinct matrices on a determinant shell. They test cancellation, recovery of the last letter and the two determinant identities in the proof of Lemma~\ref{lem:mono}. The allocation tests enumerate integer designs and entropy witnesses, and check the two successive splits, controlled readout, record order and several low-order moment identities. For the unequal construction the tests cover polynomial masks, ordered Gram coefficients, projection cosets, large transport ranks, inverses, mixed measurements and storage inequalities. The interactive tests check the field maps, Pauli spaces, both history weights, effect domination, signed pullbacks, the common gauge, centered Choi expressions, Gaussian covariance and the near-threshold integer budgets. Auxiliary moment tests are algebraic checks only. No such test replaces a concentration or security proof.
 
+\paragraph{Uniform coding up to the threshold.}
+For Sections~\ref{sec:threshold} and~\ref{sec:prefix} the program
+checks finite field grids, symplectic ranks, interpolation minors,
+coordinate elimination and trace splitting against exhaustive lists.
+It verifies Bell signs and the controlled shifts, including labels
+with multiple matches, invalid flags, a bad seed and the coherence
+of a superposition across a tie. Other examples check the history
+basis change, the weighted Fourier inequalities and the overlap
+constant in \eqref{eq:alignall}. An adaptive tree tests the cut
+weights and both sender orders in \eqref{eq:prefix:middle}.
+Exact calculations cover teleportation, the phases in
+\eqref{eq:prefix:amplitude}, the two failure completions, positivity
+repair, the error coefficients in \eqref{eq:prefix:final} and the
+rank comparison in \eqref{eq:prefix:support}. Rational parameter
+examples use synthetic positive inner constants to check rounding
+and strict inequalities. They neither estimate these constants
+nor give a practical threshold length.
+
+\section{Conclusion}\label{sec:conclusion}
+For every fixed $t\ge2$ and limiting storage fractions $\alpha$
+with two largest entries $a,c$, the zero-communication capacity
+in $\qc$ is
+\[
+ C_t(\alpha)=\min\{1-(a+c)/2,\,2(1-a)\}.
+\]
+Theorem~\ref{thm:vector} attains every fixed positive rate below
+this value by uniform polynomial-time encoding and decoding, with
+exact recovery and pure exponential diamond error $2^{-\Omega(N)}$.
+Corollary~\ref{cor:slow} gives a single uniform polynomial-time
+family with no input $\xi$. Given only the integer widths it
+approaches capacity with negligible error and a vanishing guaranteed
+exponent coefficient.
+
+For two equal quantum shares, Theorem~\ref{thm:interact} attains
+every fixed $0<R<1/2-\kappa$ throughout $0\le\kappa<1/2$, with
+the same fixed-gap guarantees. The polynomial Bell signs bound the
+number of matches on arbitrary returns. The coherent flag restores
+the correct column even on a tie. Comparing complete cuts before
+reading that flag allows unrestricted interaction subject to the
+total charge. Neither result requires a tracial prior or Connes
+embeddability.
+
+The first zero is exactly $\kappa_*=1/2$, including the limiting
+endpoint. The exact curve remains open in the interior, where
+\[
+ \tfrac12-\kappa\le C_2(\kappa)\le\min\{\tfrac12,1-2\kappa\}
+       \qquad (0<\kappa<1/2).
+\]
+In particular the estimates allow both an initial plateau and an
+immediate decrease from $1/2$. The support bound of
+Section~\ref{prefix:rank} explains the limitation of the intermediate
+comparison, while the restricted equality of Section~\ref{budget:9}
+leaves the unrestricted question open.
+
 \section*{Author contributions and use of AI}
 \addcontentsline{toc}{section}{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
@@ -8294,6 +9573,16 @@ Divesh Aggarwal, Naresh Goud Boddu and Rahul Jain.
 Quantum secure non-malleable codes in the split-state model.
 \emph{IEEE Transactions on Information Theory} \textbf{70}(1), 349--371 (2024).
 \doi{10.1109/TIT.2023.3328839}.
+
+\bibitem{ADKO22}
+Divesh Aggarwal, Nico D\"ottling, Jesper Buus Nielsen, Maciej Obremski and Erick Purwanto.
+Rate $1/3$ split-state non-malleable codes with negligible error.
+In \emph{STOC 2022}, 965--978 (2022). \doi{10.1145/3519935.3519972}.
+
+\bibitem{AO19}
+Divesh Aggarwal and Maciej Obremski.
+A constant rate non-malleable code in the split-state model.
+Cryptology ePrint Archive, \href{https://eprint.iacr.org/2019/1299}{Paper 2019/1299} (2019).
 
 \bibitem{ARS}
 Prabhanjan Ananth, Seyoon Ragavan and Amit Sahai.
@@ -8348,8 +9637,8 @@ Keyless secrecy against bounded adversaries.
 
 \bibitem{CL}
 Eshan Chattopadhyay and Xin Li.
-Non-Malleable Extractors and Codes for Composition of Tampering, Interleaved Tampering and More.
-In \emph{TCC 2020}, LNCS 12551, 581--610 (2020). \doi{10.1007/978-3-030-64381-2\_21}.
+Non-malleable codes, extractors and secret sharing for interleaved tampering and composition of tampering.
+In \emph{TCC 2020}, LNCS 12552, 584--613 (2020). \doi{10.1007/978-3-030-64381-2\_21}.
 Full version \arx{1804.05228v2} (2018).
 
 \bibitem{CW}
@@ -8369,10 +9658,16 @@ One-shot decoupling.
 \emph{Communications in Mathematical Physics} \textbf{328}(1), 251--284 (2014).
 \doi{10.1007/s00220-014-1990-4}. See also \arx{1012.6044}.
 
+\bibitem{DPW}
+Stefan Dziembowski, Krzysztof Pietrzak and Daniel Wichs.
+Non-malleable codes.
+\emph{Journal of the ACM} \textbf{65}(4), article 20 (2018).
+\doi{10.1145/3178432}. Conference version in \emph{ICS 2010}.
+
 \bibitem{FKKS}
 Cody Freitag, Ilan Komargodski, Manu Kondapaneni and Jad Silbak.
 Improved Rate for Non-Malleable Codes and Time-Lock Puzzles.
-In \emph{ITCS 2026}, LIPIcs 360, article 62 (2026). \doi{10.4230/LIPIcs.ITCS.2026.62}.
+In \emph{ITCS 2026}, LIPIcs 362, article 62, 62:1--62:24 (2026). \doi{10.4230/LIPIcs.ITCS.2026.62}.
 See also Cryptology ePrint Archive, \href{https://eprint.iacr.org/2026/743}{Paper 2026/743}.
 
 \bibitem{HJX}
@@ -8387,6 +9682,11 @@ Quantum encryption and generalized Shannon impossibility.
 \emph{Designs, Codes and Cryptography} \textbf{87}(9), 1961--1972 (2019).
 \doi{10.1007/s10623-018-00597-3}.
 Preprint entitled \emph{Quantum Encryption and Generalized Quantum Shannon Impossibility}, \arx{1801.03656}.
+
+\bibitem{Li23}
+Xin Li.
+Two source extractors for asymptotically optimal entropy, and (many) more.
+Electronic Colloquium on Computational Complexity, \href{https://eccc.weizmann.ac.il/report/2023/023/}{TR23-023} (2023).
 
 \bibitem{LR}
 Elliott H. Lieb and Mary Beth Ruskai.
@@ -8410,6 +9710,11 @@ Qian Peng and Peiwei Wu.
 Exact Capacities and Pure-Exponential Error for Quantum Split-State Non-Malleable Codes against Commuting Operators.
 Version 3.0.0, Zenodo (2026). \doi{10.5281/zenodo.25834184}.
 
+\bibitem{PWv31}
+Qian Peng and Peiwei Wu.
+Exact Capacities and Pure-Exponential Error for Quantum Split-State Non-Malleable Codes against Commuting Operators.
+Version 3.1.0, Zenodo (2026). \doi{10.5281/zenodo.25838131} (Concept DOI \doi{10.5281/zenodo.25824397}).
+
 \bibitem{PW1}
 Qian Peng and Peiwei Wu.
 Near-Half-Rate Classical Split-State Non-Malleable Codes Against Arbitrary Entangled Quantum Tampering.
@@ -8423,7 +9728,7 @@ Zenodo (2026), \doi{10.5281/zenodo.25821622}.
 \bibitem{PW3}
 Qian Peng and Peiwei Wu.
 Linear-Key Unclonable Encryption in the Commuting-Operator Model.
-Zenodo (2026), \doi{10.5281/zenodo.25827141}.
+Version 2.1.0, Zenodo (2026), \doi{10.5281/zenodo.25839359} (Concept DOI \doi{10.5281/zenodo.25827140}).
 
 \bibitem{Tak}
 Masamichi Takesaki.
