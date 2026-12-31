@@ -1,58 +1,74 @@
-# Exact Capacities of Quantum Split-State Non-Malleable Codes for Commuting Operators
+# Exact Capacities and Pure-Exponential Error for Quantum Split-State Non-Malleable Codes against Commuting Operators
 
 **Qian Peng and Peiwei Wu**  
-Version 2.0.0 · December 31, 2026 · [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25824397)  
-Qian Peng is the sole corresponding author. Contact [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au).
+Version 3.0.0 · December 31, 2026 · [Zenodo series DOI](https://doi.org/10.5281/zenodo.25824397)  
+Corresponding author [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-## Results
+[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Verification program](verify.py)
 
-The rate counts the message qubits divided by the total storage in both shares, including public fields and padding. QQ denotes two quantum shares. CQ denotes a classical left share and a quantum right share.
+## What communication changes
 
-| Interface | Share lengths | Individual reference privacy required | Capacity |
-| --- | --- | --- | --- |
-| QQ | Arbitrary, attained asymptotically at (n, n) | No | 1/2 |
-| CQ | (n, n) | No | 3/8 |
-| CQ | (n, n) | Yes | 1/4 |
-| CQ | (2n, n) | Optional | 1/3 |
+Two quantum shares have capacity **1/2 under every sublinear communication budget**. At each fixed rate below 1/2 a positive linear budget is possible with exponentially small error. For more shares the achievable rate increases with the number of laboratories, while the allowed communication fraction can shrink.
 
-Each rate is a supremum. For every fixed positive slack, uniform polynomial-time circuits give exact honest recovery at rates within that slack for all sufficiently large lengths. The QQ error is at most \(2^{-n^{1/1000}}\) and the CQ errors are \(2^{-\Omega(n^{1/1000})}\). The latter bound also applies to individual reference leakage for the private constructions.
+Let N count all stored bits and qubits, including headers and padding. For a fixed number t of laboratories, the worst-case totals across all directions and rounds are b_c bits and b_q qubits. Write b = b_c + 2 b_q and κ = lim (b_q + ⌊b_c/2⌋)/N. The decoder measures acceptance, returning either a message or an orthogonal failure symbol. An observer receives the decoded output and the message reference. The transcript stays private.
 
-The model allows a single use of two commuting laboratories with an input-independent shared resource, including infinite-dimensional representations. For each attack a single mixture of the identity and a replacement must simulate the decoded channel in full diamond norm. The comparison includes the reference and the failure flag. Private laboratory remnants are discarded. The lower bounds avoid Connes embedding. The converses use only finite-dimensional shared entanglement. The QQ converse imposes no condition on one-share privacy, header returns or the order of local operations.
+| Quantum storage | Communication | Guarantee |
+| --- | --- | --- |
+| Two shares, equal or free lengths | b = o(N) | Capacity 1/2 |
+| Two equal shares | b ≤ c N | Rate at least 1/2 − ξ |
+| t ≥ 5, free lengths | b ≤ c N | Rate at least (t − 4)/(t − 2) − ξ |
+| t ≥ 5, equal lengths | b ≤ c N | Rate at least (t − 4)/t − ξ |
+| Any t ≥ 2 | κ ≥ 1 − 1/t | Capacity zero, including equality |
 
-## Reading the manuscript
+The positive coefficient c depends on t and the fixed slack ξ. The positive-budget constructions have full diamond error 2<sup>−Ω<sub>t,ξ</sub>(N)</sup>. They also attain (t − 4)/(t + 2) for free lengths at t ≥ 5 and (t − 7)/t for equal lengths at t ≥ 8 without subtracting further slack. With free lengths every share has a strictly positive limiting proportion.
 
-[main.tex](main.tex) is self-contained LaTeX source with an inline bibliography. It uses the standard article class, geometry, amsmath, amssymb, amsthm, mathtools, booktabs, enumitem, microtype and hyperref. Cross-references and the table of contents require multiple passes when typeset.
+Theorem B gives allocation-dependent upper bounds. At zero communication, 1 − 1/t is an upper bound for t quantum shares, tight here for t = 2. The first budget at which capacity vanishes and the complete tradeoff between rate and communication remain open.
 
-- Sections 1–2 define the model, state Theorems 1–3 and prove the converses. Lemma 4 and Proposition 5 handle arbitrary QQ splits. Proposition 6 treats balanced CQ.
-- Sections 3–5 reduce whole channels to tracial form and develop the common extraction and authentication estimates.
-- Sections 6–10 construct the CQ codes, including the private mask, the logical algebra argument and the public Clifford rotations.
-- Sections 11–16 construct the QQ code and prove a channel comparison for arbitrary inputs and references.
-- Section 17 specifies the scope of the finite checks.
+## Guarantees without communication
 
-This version extends [version 1.0.0](https://doi.org/10.5281/zenodo.25824398). Section 1 identifies the results inherited from that version, the restricted hypotheses removed from its near-half-rate analysis, and the relationship to our classical entangled and commuting-operator companion preprints ([10.5281/zenodo.25820357](https://doi.org/10.5281/zenodo.25820357) and [10.5281/zenodo.25821621](https://doi.org/10.5281/zenodo.25821621)). The bibliography gives the published comparisons and operator-algebra sources.
+| Interface | Rate or capacity | Error at fixed positive slack ξ |
+| --- | --- | --- |
+| Classical message in two n-bit shares | Rate at least 1/2 − ξ | Worst-message total variation 2<sup>−Ω<sub>ξ</sub>(n)</sup> |
+| Quantum message in two quantum shares | Capacity 1/2, attained asymptotically at equal lengths | Diamond error 2<sup>−Ω<sub>ξ</sub>(n)</sup> at n qubits per share |
+| n classical bits and n qubits | Capacity 3/8 | Diamond error 2<sup>−Ω<sub>ξ</sub>(n<sup>1/1000</sup>)</sup> |
+| Same lengths with individual reference privacy | Capacity 1/4 | Same bound on error and leakage |
+| 2n classical bits and n qubits | Capacity 1/3 with or without privacy | Same bound on error and, for the private construction, leakage |
 
-## Reproducing the finite checks
+The four capacities are from the [previous deposit](https://doi.org/10.5281/zenodo.25826750). The positive balanced CQ rate applies to a specified allocation. A single rate required to work uniformly over arbitrarily small quantum fractions can only be zero. The QQ and classical constructions now have linear error exponents for arbitrary commuting prior resources. The algorithms are uniform polynomial time for fixed slack, use no shared secret, and recover exactly. Each quantum protocol admits one identity-plus-replacement simulator for all messages and references. The classical simulator uses a copy symbol.
 
-From the directory containing [verify.py](verify.py), run the following command with Python 3.9 or later.
+## Reading the proof
 
-```sh
-python3 -I -B -W error verify.py
-```
-
-The program uses the standard library, requires no data files or network access and keeps assertions enabled. A successful run exits with status 0 and ends with `PASS. All finite checks completed.` Integer and fraction tests are exact. The numerical matrix tests use fixed seeds (658377, 862, 874119, 130247 and 55304), with primary comparison tolerances of \(2\times10^{-10}\) and \(3\times10^{-9}\). Spectral routines check their own residuals.
-
-| Test group | Selected checks |
+| Sections | Contents |
 | --- | --- |
-| Channel and rational checks | Whole Choi matrices, corner compression, fresh dilation, recovery, field coordinates, ordered cuts, coherent interference and hashing |
-| QQ | Projected nullspaces, Gram entries and coefficient sums, composition of right actions, 16 ordered pairs of coherent basis changes, crossed reference legs, field differences, four complementary checks and polynomial filters |
-| CQ | Forward and inverse Clifford gates, all 67 two-qubit Pauli subspaces, weighted Fourier transforms, shears, tag counts, channel transposes and cutoff refilling |
-| Independence and budgets | A basis-dependent laboratory flag as a negative control and 24 sample evaluations of the revised length formulas |
-| Converse | Noncommuting spectral cutoff, 120 Pauli frames, 256 two-copy swap entries, exact mean squared trace norm \(1/2560\), transmission twirl, centered correlations, Schmidt overlap and CQ sign flip |
+| 1–2 | Model, four capacities, Theorems B and C, fixed-decoder transmission, two disjoint cuts and the common decision bound |
+| 3–5 | Reduction of whole channels, positive comparison over prefix-free transcripts, conditional entropy, short reports and purity |
+| 6–10 | CQ constructions, compression and uniform Clifford rotations |
+| 11–14 | One six-query proof, ordered products, dual norms, a resolvent, the projection list and two endings of the header comparison |
+| 15–18 | Classical code and coherent recovery from separate reports |
+| 19–24 | Two-share quantum code, reference estimates, four projected rows and a positive comparison per transcript |
+| 25–26 | Many-share code, two pad distributions, physical allocations and completion of the interactive bounds |
+| 27 | Finite checks and their limits |
 
-These tests check finite identities and examples. They cannot establish asymptotic security, optimize over arbitrary attacks or determine a minimum usable block length. The rectangular calculation checks entry conversion and Gram coefficient sums. The proof supplies the norm bound. The index test counts field differences. The common unitary in the proof gives orthogonality. The mean squared trace norm above is an average over the 120 frames. The two-copy swap average agrees with its Haar counterpart.
+The two-share construction sends computational source fields directly. An optional Bell-coordinate variant uses one additional qubit on each side. Both share the same proof after fixing the outer labels. The many-share construction uses the long header with the entire changed key available. For the walk, it allocates the two headers before rounding the active data width, so dyadic field sizes do not change limiting physical proportions.
+
+## Reproduction
+
+Check the distributed files before rebuilding, since Tectonic can change PDF timestamps. The manifest covers the other seven files, including the hidden metadata file.
+
+~~~sh
+shasum -a 256 -c SHA256SUMS.txt
+python3 -I -B -W error verify.py
+tectonic main.tex
+~~~
+
+The verifier needs Python 3.8 or later with assertions enabled. It uses the standard library, reads no files and needs no network connection. A successful run exits with status zero and ends with “PASS. All finite checks completed.” Tectonic uses its standard TeX bundle.
+
+- The channel and converse fixtures include a rational average over 120 Pauli frames and all 256 entries of a two-copy identity. The larger Clifford examples use 416 and 800 qubits. A separate padded grid checks read lengths, padding invariance and fallback.
+- The six-query examples include selected histories, a trace-norm cut, a centered inverse and 299,592 supported words of a small affine game. The toy pencil and score permutations are separate tests.
+- The interactive tests cover the two success flags, both extraction schedules, child entropy on a projection, 240 length and rounding cases, 37 many-share allocations, five two-share parameter scales and the integer communication bounds.
+
+Integer, rational and finite-field checks are exact. Numerical matrix examples use fixed seeds and explicit tolerances. The projection-list constants are inputs to the scale tests. The infinite-dimensional reductions, uniform parameter choices, asymptotic security and capacity results are analytic. The program does not enumerate all strategies or implement the complete asymptotic encoders.
 
 ## Citation and license
 
-[CITATION.cff](CITATION.cff) gives the authors, repository and concept identifier. [.zenodo.json](.zenodo.json) supplies deposit metadata. The concept DOI identifies all versions. The version 1.0.0 DOI identifies only the earlier deposit.
-
-Released under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
+[CITATION.cff](CITATION.cff) identifies the software and series DOI. The manuscript is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The verification software is covered by the [MIT license](LICENSE).
